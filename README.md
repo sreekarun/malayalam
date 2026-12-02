@@ -107,6 +107,7 @@ tools/konna-garland.js         regenerates the garlands: npm run garland
 |---|---|
 | `#/` | Home |
 | `#/lesson/:id` | Lesson 1–4 |
+| `#/story/:id` | Animated story for lesson 1–4 (scenes in `src/data/stories.tsx`, drawings in `src/components/story/parts.tsx`) |
 | `#/games` | All games |
 | `#/game/:kind/:scope` | A game (`kind` = picture, build, missing, memory, plural, sounds, riddles; `scope` = lesson id or `all`) |
 | `#/alphabet` | Alphabet |

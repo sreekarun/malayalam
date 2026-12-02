@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { speak } from '../lib/speech';
+import { speak, type SpeakHandlers } from '../lib/speech';
 import { useToast } from '../state/Toast';
 
 let warned = false;
@@ -8,10 +8,12 @@ let warned = false;
 export function useSpeak() {
   const toast = useToast();
   return useCallback(
-    (text: string) => {
-      if (speak(text) || warned) return;
+    (text: string, handlers?: SpeakHandlers): boolean => {
+      if (speak(text, handlers)) return true;
+      if (warned) return false;
       warned = true;
       toast('ഈ ഉപകരണത്തിൽ മലയാളം ശബ്ദം ഇല്ല. Read it aloud together! (Chrome on Android usually has a Malayalam voice.)', 5000);
+      return false;
     },
     [toast],
   );

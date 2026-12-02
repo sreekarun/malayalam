@@ -1,0 +1,135 @@
+/* ---------- Story mode ---------- */
+.story-cta {
+  display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 14px 18px;
+  background: linear-gradient(135deg, #fff1b8, #ffe08a); border: 2px solid var(--gold);
+  border-radius: var(--radius); box-shadow: var(--shadow); color: var(--ink);
+}
+.story-cta .sc-icon { font-size: 44px; line-height: 1; }
+.story-cta b { display: block; font-size: 22px; }
+.story-cta small { color: var(--ink-soft); }
+.story-cta .sc-go { margin-left: auto; font-size: 28px; color: var(--leaf); }
+
+.story { max-width: 760px; }
+.story-stage {
+  position: relative; margin-top: 12px; border-radius: var(--radius); overflow: hidden;
+  background: #e4f5ff; box-shadow: var(--shadow); aspect-ratio: 16 / 10; border: 3px solid #fff;
+}
+.scene-svg { display: block; width: 100%; height: 100%; }
+.scene-enter { animation: scene-in 0.6s ease-out both; height: 100%; }
+@keyframes scene-in { from { opacity: 0; transform: scale(1.04); } }
+.scene-text { font-family: var(--ml); }
+
+.story-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; text-align: center; padding: 16px;
+  background: rgba(255, 250, 240, 0.78); backdrop-filter: blur(2px);
+}
+.story-overlay h2 { margin: 0; font-size: clamp(26px, 6vw, 40px); line-height: 1.2; }
+.story-overlay .en { color: var(--ink-soft); margin: 0; }
+.story-overlay .big-play {
+  width: 96px; height: 96px; border-radius: 50%; border: none; font-size: 40px; color: #fff;
+  background: var(--leaf); box-shadow: 0 6px 0 #2a7337; padding-left: 8px; animation: breathe 1.6s ease-in-out infinite;
+}
+.story-overlay .big-play:active { transform: translateY(3px); box-shadow: 0 3px 0 #2a7337; }
+@keyframes breathe { 50% { transform: scale(1.07); } }
+
+.story-text {
+  margin: 14px 0 4px; min-height: 2.6em; text-align: center;
+  font-size: clamp(26px, 6vw, 38px); font-weight: 700; line-height: 1.45;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.35em;
+}
+.story-word {
+  border: none; background: none; padding: 0 2px; font: inherit; color: var(--ink-soft);
+  border-radius: 10px; transition: color 0.2s, background 0.2s, transform 0.2s; cursor: pointer;
+}
+.story-word.said { color: var(--ink); }
+.story-word.now { color: #c2410c; background: #fff1b8; transform: translateY(-3px) scale(1.06); }
+.story-en { text-align: center; margin: 0 0 6px; color: var(--ink-soft); }
+
+.story-ctrls { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; }
+.story-ctrls .btn-round { width: 56px; height: 56px; font-size: 22px; }
+.story-ctrls .btn-round.main { width: 68px; height: 68px; font-size: 28px; background: var(--leaf); color: #fff; border-color: var(--leaf); }
+.story-ctrls .btn-round:disabled { opacity: 0.35; }
+
+/* ---------- scene animations ---------- */
+/* :where() keeps this at zero specificity so each class below can set its own transform-origin.
+   Every animation's delay is var(--d, <default>) so scenes can stagger them with style={delay(s)}. */
+:where(.scene-svg [class*='a-']) { transform-box: fill-box; transform-origin: center; }
+.a-spin { animation: spin 20s linear var(--d, 0s) infinite both; }
+.a-drift { animation: drift 7s ease-in-out var(--d, 0s) infinite alternate both; }
+.a-twinkle { animation: twinkle 1.8s ease-in-out var(--d, 0s) infinite both; }
+.a-float { animation: float 2.4s ease-in-out var(--d, 0s) infinite both; }
+.a-flap { animation: flap 0.35s ease-in-out var(--d, 0s) infinite alternate both; transform-origin: 50% 100%; }
+.a-fly-across { animation: fly-across 6s linear var(--d, 0s) infinite both; }
+.a-door { animation: door 1.4s ease-in-out var(--d, 0.6s) both; transform-origin: 100% 50%; }
+.a-fade-in { animation: fade-in 1s ease-out var(--d, 0s) both; }
+.a-pop { animation: pop-in 0.6s cubic-bezier(0.3, 1.6, 0.6, 1) var(--d, 0s) both; }
+.a-wobble { animation: wobble 1.2s ease-in-out var(--d, 2s) infinite both; transform-origin: 50% 100%; }
+.a-wiggle { animation: wiggle 1.6s ease-in-out var(--d, 0s) infinite both; transform-origin: 50% 0; }
+.a-wiggle.slow { animation-duration: 2.6s; transform-origin: 50% 100%; }
+.a-hop { animation: hop 0.9s ease-in-out var(--d, 0s) infinite both; transform-origin: 50% 100%; }
+.a-hop.once { animation-iteration-count: 1; animation-duration: 0.8s; animation-delay: 0.4s; }
+.a-hop.small { animation-name: hop-small; }
+.a-pulse { animation: pulse 1.8s ease-in-out var(--d, 0s) infinite both; }
+.a-ring { animation: ring 2.7s ease-out var(--d, 0s) infinite both; }
+.a-rise { animation: rise 3.2s ease-out var(--d, 0s) both; }
+.a-draw { stroke-dasharray: 220; animation: draw 3.2s ease-out both; }
+.a-sway-soft { animation: sway-soft 3.4s ease-in-out var(--d, 0s) infinite both; transform-origin: 50% 100%; }
+.a-fall { animation: fall 3s ease-in var(--d, 0s) infinite both; }
+.a-glow { animation: glow 3s ease-in-out var(--d, 0s) infinite both; }
+.a-smile { animation: smile 0.8s ease-out var(--d, 0.8s) both; }
+.a-steam { animation: steam 1.8s ease-out var(--d, 0s) infinite both; }
+.a-cook { animation: cook 4s ease-in-out var(--d, 0.5s) both; }
+.a-hand-over { animation: hand-over 1.2s ease-in-out var(--d, 1s) both; }
+.a-nibble { animation: nibble 0.5s ease-in-out var(--d, 0s) infinite alternate both; }
+.a-float-up { animation: float-up 2.4s ease-out var(--d, 0s) infinite both; }
+.a-walk { animation: walk 7s linear var(--d, 0s) infinite both; }
+.a-bob { animation: bob 0.45s ease-in-out var(--d, 0s) infinite alternate both; }
+.a-bounce { animation: bounce 1.4s ease-in-out var(--d, 0s) infinite both; transform-origin: 50% 100%; }
+.a-talk { animation: talk 0.3s ease-in-out var(--d, 0s) infinite alternate both; }
+.a-lap { animation: lap 0.7s ease-in-out var(--d, 0s) infinite alternate both; transform-origin: 0% 50%; }
+.a-tail { animation: tail 1.4s ease-in-out var(--d, 0s) infinite alternate both; transform-origin: 0% 100%; }
+.a-tail.fast { animation-duration: 0.3s; }
+.a-bark { animation: bark 0.9s ease-in-out var(--d, 0s) infinite both; transform-origin: 0% 100%; }
+.a-ripple { animation: ripple 1.4s ease-out var(--d, 0s) infinite both; }
+.a-fade-loop { animation: fade-loop 0.9s ease-in-out var(--d, 0s) infinite both; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+@keyframes twinkle { 50% { opacity: 0.25; transform: scale(0.6); } }
+@keyframes float { 50% { transform: translateY(-6px); } }
+@keyframes flap { to { transform: scaleY(0.25); } }
+@keyframes fly-across { from { transform: translateX(-70px); } to { transform: translateX(400px); } }
+@keyframes door { to { transform: scaleX(0.14); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0); } }
+@keyframes wobble { 0%, 60%, 100% { transform: rotate(0); } 15% { transform: rotate(-12deg); } 35% { transform: rotate(10deg); } }
+@keyframes wiggle { 50% { transform: rotate(8deg); } 0%, 100% { transform: rotate(-8deg); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
+@keyframes hop-small { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+@keyframes ring { from { transform: scale(0.5); opacity: 0.7; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes rise { from { transform: translate(-150px, 50px) scale(0.6); } }
+@keyframes draw { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+@keyframes sway-soft { 50% { transform: rotate(2deg); } 0%, 100% { transform: rotate(-2deg); } }
+@keyframes fall { from { transform: translate(0, 0) rotate(0); opacity: 0; } 15% { opacity: 1; } to { transform: translate(14px, 80px) rotate(200deg); opacity: 0; } }
+@keyframes glow { 50% { transform: scale(1.12); opacity: 0.4; } }
+@keyframes smile { from { transform: scaleY(0.1); } }
+@keyframes steam { from { transform: translateY(0); opacity: 0; } 30% { opacity: 0.9; } to { transform: translateY(-22px); opacity: 0; } }
+@keyframes cook { to { fill: #e9b45a; } }
+@keyframes hand-over { from { transform: translate(40px, -16px); } }
+@keyframes nibble { to { transform: translate(-3px, 2px) rotate(-8deg); } }
+@keyframes float-up { from { transform: translateY(10px) scale(0.6); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-40px) scale(1); opacity: 0; } }
+@keyframes walk { from { transform: translateX(-60px); } to { transform: translateX(380px); } }
+@keyframes bob { to { transform: translateY(-3px); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0) scale(1, 1); } 45% { transform: translateY(-10px) scale(0.97, 1.03); } 90% { transform: translateY(0) scale(1.04, 0.96); } }
+@keyframes talk { to { transform: scaleY(0.35); } }
+@keyframes lap { to { transform: rotate(14deg); } }
+@keyframes tail { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+@keyframes bark { 0%, 100% { transform: rotate(0) scale(1); } 20% { transform: rotate(-10deg) scale(1.08); } 40% { transform: rotate(0) scale(1); } }
+@keyframes ripple { from { transform: scale(0.4); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes fade-loop { 50% { opacity: 0.1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-svg [class*='a-'], .scene-enter, .story-overlay .big-play { animation: none !important; }
+}

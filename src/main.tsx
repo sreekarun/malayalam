@@ -8,6 +8,7 @@ import './styles/lesson.css';
 import './styles/games.css';
 import './styles/alphabet.css';
 import './styles/trace.css';
+import './styles/story.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

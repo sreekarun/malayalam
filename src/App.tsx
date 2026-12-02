@@ -6,6 +6,7 @@ import { GamePage } from './pages/GamePage';
 import { GamesPage } from './pages/GamesPage';
 import { HomePage } from './pages/HomePage';
 import { LessonPage } from './pages/LessonPage';
+import { StoryPage } from './pages/StoryPage';
 import { TracePage } from './pages/TracePage';
 import { AppStateProvider } from './state/AppState';
 import { ToastProvider } from './state/Toast';
@@ -30,6 +31,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
+            <Route path="/story/:id" element={<StoryPage />} />
             <Route path="/games" element={<GamesPage />} />
             <Route path="/game/:kind/:scope" element={<GamePage />} />
             <Route path="/alphabet" element={<AlphabetPage />} />

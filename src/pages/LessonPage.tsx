@@ -5,6 +5,7 @@ import { Speakable } from '../components/Speakable';
 import { TopBar } from '../components/TopBar';
 import { WordCard } from '../components/WordCard';
 import { lessonById } from '../data/lessons';
+import { storyScenes } from '../data/stories';
 import { CORE_GAMES } from '../games/registry';
 
 export function LessonPage() {
@@ -24,6 +25,17 @@ export function LessonPage() {
             <p className="lh-pages">📖 പുസ്തകം പേജ് {lesson.pages}</p>
           </div>
         </section>
+
+        {storyScenes[lesson.id] && (
+          <Link className="story-cta" to={`/story/${lesson.id}`}>
+            <span className="sc-icon">🎬</span>
+            <span>
+              <b>കഥ കാണാം</b>
+              <small className="en">Watch the story · {lesson.read.length} scenes, read aloud</small>
+            </span>
+            <span className="sc-go">▶</span>
+          </Link>
+        )}
 
         <h3 className="section-title">
           കളിക്കാം <small className="en">Play</small>

@@ -24,6 +24,18 @@ if (ttsSupported) {
 
 // ---------- playback ----------
 let current: HTMLAudioElement | null = null;
+let frame = 0;
+/** Bumped on every new speak/stop, so callbacks from an older playback are ignored. */
+let generation = 0;
+
+export interface SpeakHandlers {
+  /** Called repeatedly with how far through the phrase playback is (0–1). */
+  onProgress?: (fraction: number) => void;
+  /** Called once when playback finishes on its own (not when stopped). */
+  onEnd?: () => void;
+  /** Called if the audio could not play (e.g. blocked by the browser). */
+  onError?: () => void;
+}
 
 export const recordingCount = (): number => Object.keys(recordings).length;
 export const hasRecording = (text: string): boolean => normalize(text) in recordings;
@@ -32,26 +44,57 @@ export const hasMalayalamVoice = (): boolean => voice != null;
 export const canSpeak = (): boolean => recordingCount() > 0 || hasMalayalamVoice();
 
 /** Read the text aloud; returns false when there is no recording and no device voice. */
-export function speak(text: string): boolean {
+export function speak(text: string, handlers: SpeakHandlers = {}): boolean {
   stopSpeaking();
+  const mine = ++generation;
+  const live = () => mine === generation;
+  const { onProgress, onEnd, onError } = handlers;
+
   const file = recordings[normalize(text)];
   if (file) {
-    current = new Audio(audioBase + file);
-    current.play().catch(() => {
-      /* autoplay blocked or file missing — nothing useful to do */
+    const audio = new Audio(audioBase + file);
+    current = audio;
+    if (onProgress) {
+      const tick = () => {
+        if (!live()) return;
+        if (audio.duration) onProgress(audio.currentTime / audio.duration);
+        frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }
+    audio.addEventListener('ended', () => {
+      if (!live()) return;
+      cancelAnimationFrame(frame);
+      onProgress?.(1);
+      onEnd?.();
+    });
+    audio.play().catch(() => {
+      if (!live()) return;
+      cancelAnimationFrame(frame);
+      onError?.();
     });
     return true;
   }
+
   if (!ttsSupported || !voice) return false;
   const u = new SpeechSynthesisUtterance(text);
   u.voice = voice;
   u.lang = voice.lang;
   u.rate = 0.8;
+  u.onboundary = (e) => live() && onProgress?.(e.charIndex / text.length);
+  u.onend = () => {
+    if (!live()) return;
+    onProgress?.(1);
+    onEnd?.();
+  };
+  u.onerror = () => live() && onError?.();
   speechSynthesis.speak(u);
   return true;
 }
 
 export function stopSpeaking() {
+  generation++;
+  cancelAnimationFrame(frame);
   if (current) {
     current.pause();
     current = null;
