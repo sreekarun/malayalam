@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lessons } from '../data/lessons';
 import { buildRounds, memoryDeck, quizMakers } from '../games/questions';
-import { allPhrases, normalize } from './phrases';
+import { allPhrases, normalize, spokenFor } from './phrases';
 import manifest from './manifest.json';
 
 const phrases = new Set(allPhrases());
@@ -22,6 +22,18 @@ describe('allPhrases', () => {
         for (const c of memoryDeck(scope)) expect(phrases).toContain(c.word.ml);
       }
     }
+  });
+});
+
+describe('spokenFor', () => {
+  it('reads a letter with its example word', () => {
+    expect(spokenFor('അ')).toBe('അ, അമ്മ');
+    expect(spokenFor('ക')).toBe('ക, കപ്പൽ');
+  });
+  it('leaves words, sentences and letters without an example unchanged', () => {
+    expect(spokenFor('പട്ടം')).toBe('പട്ടം');
+    expect(spokenFor('ഝ')).toBe('ഝ');
+    expect(spokenFor('ട്ട')).toBe('ട്ട');
   });
 });
 

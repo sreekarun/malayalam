@@ -16,6 +16,7 @@
  * Output: public/audio/<hash>.mp3 (words, sentences) or <hash>.wav (single letters) and
  * src/audio/manifest.json (phrase → file).
  *
+ * Letters that have an example word are read with it ("അ, അമ്മ"), as the alphabet is taught.
  * Single letters are recorded as WAV so each clip can be checked: cloud voices sometimes return near-silent
  * audio for a lone letter. Silent clips are retried, then recorded as "X, X" (said twice), which is reliable.
  */
@@ -106,9 +107,10 @@ const azure = {
 async function loadPhrases() {
   const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
   try {
-    const { allPhrases } = await vite.ssrLoadModule('/src/audio/phrases.ts');
+    const { phraseList } = await vite.ssrLoadModule('/src/audio/phrases.ts');
     const { aksharas } = await vite.ssrLoadModule('/src/lib/akshara.ts');
-    return allPhrases().map((text) => ({ text, single: aksharas(text).length === 1 }));
+    // `spoken` can differ from `text`: a letter is read with its example word ("അ, അമ്മ").
+    return phraseList().map((p) => ({ ...p, single: aksharas(p.text).length === 1 }));
   } finally {
     await vite.close();
   }
@@ -135,11 +137,12 @@ function wavLoudness(buf) {
 const MIN_LOUDNESS = 800;
 
 /** Record a phrase; single letters are checked for silence and re-tried. */
-async function record(provider, voice, { text, single }) {
-  if (!single) return withRetry(() => provider.synthesize(text, voice, 'mp3'));
-  const attempts = [text, text, text, text, `${text}, ${text}`, `${text}, ${text}`, `${text}, ${text}`];
-  for (const spoken of attempts) {
-    const audio = await withRetry(() => provider.synthesize(spoken, voice, 'wav'));
+async function record(provider, voice, { text, spoken, single }) {
+  if (!single) return withRetry(() => provider.synthesize(spoken, voice, 'mp3'));
+  const fallback = spoken === text ? `${text}, ${text}` : spoken;
+  const attempts = [spoken, spoken, spoken, spoken, fallback, fallback, fallback];
+  for (const say of attempts) {
+    const audio = await withRetry(() => provider.synthesize(say, voice, 'wav'));
     if (wavLoudness(audio) >= MIN_LOUDNESS) return audio;
   }
   throw new Error('voice returned silent audio every time');
@@ -162,7 +165,7 @@ async function main() {
 
   if (!provider) {
     if (args.has('--dry-run')) {
-      console.log(`${phrases.length} phrases would be recorded:\n` + phrases.map((p) => p.text).join('\n'));
+      console.log(`${phrases.length} phrases would be recorded:\n` + phrases.map((p) => p.spoken).join('\n'));
       return;
     }
     console.error(
@@ -192,14 +195,14 @@ async function main() {
   const files = {};
   const todo = [];
   for (const phrase of phrases) {
-    const file = fileFor(voice, phrase.text, phrase.single ? 'wav' : 'mp3');
+    const file = fileFor(voice, phrase.spoken, phrase.single ? 'wav' : 'mp3');
     files[phrase.text] = file;
     if (!existsSync(join(audioDir, file))) todo.push({ ...phrase, file });
   }
   console.log(`${provider.name} · ${voice} · ${phrases.length} phrases, ${todo.length} to record`);
 
   if (args.has('--dry-run')) {
-    todo.forEach((t) => console.log('  ' + t.text));
+    todo.forEach((t) => console.log('  ' + t.spoken));
     return;
   }
 

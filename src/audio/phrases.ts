@@ -8,6 +8,17 @@ import { lessons } from '../data/lessons';
 
 export const normalize = (text: string) => text.trim().replace(/\s+/g, ' ');
 
+const exampleFor = new Map(alphabet.filter((a) => a.example).map((a) => [a.letter, a.example as string]));
+
+/**
+ * What the recording actually says for a phrase. A lone letter is read with its example word
+ * ("അ, അമ്മ") — the way the alphabet is taught, and voices pronounce a letter far more reliably in context.
+ */
+export function spokenFor(text: string): string {
+  const example = exampleFor.get(text);
+  return example ? `${text}, ${example}` : text;
+}
+
 export function allPhrases(): string[] {
   const out = new Set<string>();
   const add = (t: string | null | undefined) => t && out.add(normalize(t));
@@ -28,3 +39,6 @@ export function allPhrases(): string[] {
 
   return [...out];
 }
+
+/** Each phrase with the text the voice should read for it. */
+export const phraseList = () => allPhrases().map((text) => ({ text, spoken: spokenFor(text) }));
