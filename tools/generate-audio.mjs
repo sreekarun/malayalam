@@ -44,6 +44,10 @@ loadEnvFile(join(root, '.env'));
 
 const env = process.env;
 
+/** Speaking speed: words and sentences a little slower than normal; letters slower still so long vowels
+ *  (ആ ഈ ഊ ഏ ഓ) are clearly long. */
+const RATE = { normal: 0.85, letter: 0.6 };
+
 const google = {
   name: 'google',
   // Chosen by listening to samples; keep it so re-runs match the existing recordings.
@@ -57,12 +61,12 @@ const google = {
   },
   // Prefer the most natural voice families
   rank: (v) => ['Chirp3-HD', 'Chirp-HD', 'Neural2', 'Wavenet', 'Standard'].findIndex((k) => v.name.includes(k)),
-  async synthesize(text, voice, format) {
+  async synthesize(text, voice, format, rate = RATE.normal) {
     const encoding = format === 'wav' ? { audioEncoding: 'LINEAR16', sampleRateHertz: 16000 } : { audioEncoding: 'MP3' };
     const body = (withRate) => JSON.stringify({
       input: { text },
       voice: { languageCode: 'ml-IN', name: voice },
-      audioConfig: { ...encoding, ...(withRate ? { speakingRate: 0.85 } : {}) },
+      audioConfig: { ...encoding, ...(withRate ? { speakingRate: rate } : {}) },
     });
     const url = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${env.GOOGLE_TTS_API_KEY}`;
     let r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body(true) });
@@ -85,9 +89,9 @@ const azure = {
     return (await r.json()).filter((v) => v.Locale === 'ml-IN').map((v) => ({ name: v.ShortName, gender: v.Gender.toUpperCase() }));
   },
   rank: (v) => (v.name.includes('Neural') ? 0 : 1),
-  async synthesize(text, voice, format) {
+  async synthesize(text, voice, format, rate = RATE.normal) {
     const esc = text.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]);
-    const ssml = `<speak version="1.0" xml:lang="ml-IN"><voice name="${voice}"><prosody rate="-12%">${esc}</prosody></voice></speak>`;
+    const ssml = `<speak version="1.0" xml:lang="ml-IN"><voice name="${voice}"><prosody rate="${Math.round((rate - 1) * 100)}%">${esc}</prosody></voice></speak>`;
     const r = await fetch(`https://${env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: 'POST',
       headers: {
@@ -138,11 +142,11 @@ const MIN_LOUDNESS = 800;
 
 /** Record a phrase; single letters are checked for silence and re-tried. */
 async function record(provider, voice, { text, spoken, single }) {
-  if (!single) return withRetry(() => provider.synthesize(spoken, voice, 'mp3'));
+  if (!single) return withRetry(() => provider.synthesize(spoken, voice, 'mp3', RATE.normal));
   const fallback = spoken === text ? `${text}, ${text}` : spoken;
   const attempts = [spoken, spoken, spoken, spoken, fallback, fallback, fallback];
   for (const say of attempts) {
-    const audio = await withRetry(() => provider.synthesize(say, voice, 'wav'));
+    const audio = await withRetry(() => provider.synthesize(say, voice, 'wav', RATE.letter));
     if (wavLoudness(audio) >= MIN_LOUDNESS) return audio;
   }
   throw new Error('voice returned silent audio every time');
@@ -195,7 +199,10 @@ async function main() {
   const files = {};
   const todo = [];
   for (const phrase of phrases) {
-    const file = fileFor(voice, phrase.spoken, phrase.single ? 'wav' : 'mp3');
+    // The file name covers everything that changes the audio, so changes trigger a re-recording.
+    const file = phrase.single
+      ? fileFor(voice, `rate=${RATE.letter}\n${phrase.spoken}`, 'wav')
+      : fileFor(voice, phrase.spoken, 'mp3');
     files[phrase.text] = file;
     if (!existsSync(join(audioDir, file))) todo.push({ ...phrase, file });
   }
