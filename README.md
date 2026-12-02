@@ -7,6 +7,8 @@ A play-along web app for kids using the Malayalam Mission **Kanikkonna (കണ�
 It follows the book's four lessons (ഇതളുകൾ) and points back to the book's page numbers, so a child can
 read the book with a grown-up and then practise in the app.
 
+Built with React, TypeScript and Vite.
+
 ### What's inside
 
 | Section | What the child does | Book link |
@@ -19,48 +21,101 @@ read the book with a grown-up and then practise in the app.
 | 🐐🐐 ഒന്ന് – പലത് | Singular → plural (ആട് → ആടുകൾ) | p.80–81 |
 | 🔉 ശബ്ദമുണ്ടാക്കാം | Animal sounds | p.73 |
 | 🤔 കടങ്കഥ | Traditional riddles | p.50 |
-| 🔤 അക്ഷരമാല | Full alphabet with example words | p.88 |
+| 🔤 അക്ഷരമാല | Full alphabet (15 vowels, 36 consonants, 5 chillu) with example words | p.88 |
 | ✏️ എഴുതാം | Trace letters and short words with a finger | |
 
-Stars earned in the games are saved in the browser on that device.
+Stars and settings are saved in the browser on that device.
 
 ### Running it
 
-It's a plain static site with no build step and no dependencies.
+Needs Node.js 22.12 or newer.
 
-* **Quickest:** open `index.html` in a browser.
-* **On a tablet or phone on the same Wi-Fi:** run `python3 -m http.server 8000` in this folder, then open
-  `http://<your-computer's-IP>:8000` on the device.
-* **To share it:** publish the folder on any static host (GitHub Pages, Netlify, Vercel).
+```sh
+npm install
+npm run dev        # http://localhost:5173 (add --host to open it on a phone/tablet on the same Wi-Fi)
+npm test           # unit tests (Vitest)
+npm run build      # type-check + production build into dist/
+npm run preview    # serve the built dist/
+```
+
+The built `dist/` folder is fully static and uses relative paths, so it can be hosted anywhere.
+
+### Publishing on GitHub Pages
+
+`.github/workflows/deploy.yml` tests, builds and deploys `main` on every push. One-time setup:
+repo **Settings → Pages → Source: GitHub Actions**. The app is then at
+`https://<user>.github.io/malayalam/`.
 
 ### Audio
 
-Tap-to-hear uses the browser's built-in text-to-speech and only works when the device has a Malayalam
-(`ml-IN`) voice. Chrome on Android usually has one. Most desktop browsers and iOS don't, so a grown-up
-reads aloud instead. The settings screen (⚙️) shows whether a voice was found.
+Every word, sentence, letter and riddle can be pre-recorded with a natural cloud Malayalam voice. The MP3s ship
+inside the app (`public/audio/`), so tap-to-hear works on every device (Mac, iPad, Windows, Android) and offline.
+Anything without a recording falls back to the device's own Malayalam voice, if it has one.
+
+To create or update the recordings:
+
+1. Get a key for **one** of these services (both have free tiers that cover this app many times over):
+   * **Google Cloud Text-to-Speech:** create a project, enable the *Cloud Text-to-Speech API*, and create an API key.
+   * **Azure AI Speech:** create a *Speech* resource and copy its key and region.
+2. Put it in `.env.local` in the project folder. This file is git-ignored, so the key never gets committed.
+   ```sh
+   GOOGLE_TTS_API_KEY=...
+   # or
+   AZURE_SPEECH_KEY=...
+   AZURE_SPEECH_REGION=centralindia
+   # optional: pick a voice (see: npm run audio -- --list)
+   TTS_VOICE=ml-IN-Wavenet-A
+   ```
+3. Run `npm run audio`. Only new or changed phrases are recorded. Add `--prune` to delete files no longer used,
+   `--dry-run` to preview, and `--list` to see the voices.
+4. Commit `public/audio/` and `src/audio/manifest.json`.
+
+The list of phrases comes from `src/audio/phrases.ts`. Add to it when you make something new tappable; a unit
+test checks that everything the games read aloud is on the list.
 
 ### Fonts
 
 The app bundles three traditional-script Malayalam fonts from [Swathanthra Malayalam Computing](https://smc.org.in/fonts/)
-(SIL Open Font License) in `assets/fonts/`, so conjuncts like ക്ക, ന്ത and ത്തു render the way the textbook prints them,
-even offline. **Manjari** is the default. **Rachana** (book style) and **Gayathri** can be picked in ⚙️ Settings.
+(SIL Open Font License) in `src/assets/fonts/`, so conjuncts like ക്ക, ന്ത and ത്തു render the way the textbook prints
+them, even offline. **Manjari** is the default. **Rachana** (book style) and **Gayathri** can be picked in ⚙️ Settings.
 
 ### Project layout
 
 ```
-index.html            page shell + fonts
-assets/css/style.css  all styling
-assets/js/data.js     lesson content: vocabulary, sentences, plurals, sounds, riddles, alphabet
-assets/js/ml.js       helpers: Malayalam syllable (akshara) splitting, speech, sound effects, storage
-assets/js/app.js      screens, games, router
-assets/js/pictures.js hand-drawn SVG pictures for words with no emoji
-assets/img/           Kanikkonna flower garlands used as the background
-tools/konna-garland.js  regenerates the garlands: node tools/konna-garland.js assets/img
+index.html                     Vite entry page
+src/
+  main.tsx                     mounts <App/>, imports styles
+  App.tsx                      providers + routes (hash router)
+  types.ts                     shared types (Word, Lesson, GameKind, …)
+  data/                        content: lessons, alphabet, extras (plurals, sounds, riddles)
+  audio/                       phrases.ts (everything that can be read aloud) + manifest.json (phrase → mp3)
+  lib/                         plain logic: akshara splitting, random, word pools, speech, sound effects
+  state/                       React context: settings + stars (persisted), toast
+  hooks/useSpeak.ts            speak text, explaining once if there's no Malayalam voice
+  components/                  shared UI: TopBar, WordCard, GameGrid, Modal, SettingsDialog,
+                               FinishScreen, TraceCanvas, Speakable, pictures/ (hand-drawn SVGs)
+  games/                       registry, question generators, QuizGame, WordBuilder, MemoryGame
+  pages/                       one component per route
+  styles/                      base, layout and per-feature CSS
+  assets/                      fonts and Kanikkonna garland backgrounds
+public/audio/                  pre-recorded MP3s
+tools/generate-audio.mjs       records the MP3s: npm run audio
+tools/konna-garland.js         regenerates the garlands: npm run garland
 ```
 
-To add or fix words, edit `assets/js/data.js`. Each word is
-`w('ml', 'transliteration', 'english', 'emoji-or-null', page)`. Words with `null` for the emoji
-still show on the lesson page (with a 📖 page pointer) but are left out of the picture games.
+| Route | Page |
+|---|---|
+| `#/` | Home |
+| `#/lesson/:id` | Lesson 1–4 |
+| `#/games` | All games |
+| `#/game/:kind/:scope` | A game (`kind` = picture, build, missing, memory, plural, sounds, riddles; `scope` = lesson id or `all`) |
+| `#/alphabet` | Alphabet |
+| `#/trace/:set/:index` | Tracing (`set` = `alpha` or `l1`–`l4`) |
+
+**Adding or fixing words:** edit `src/data/lessons.tsx`. Each word is
+`w('ml', 'transliteration', 'english', picture, page)`, where `picture` is an emoji, a drawing from
+`components/pictures/Pictures.tsx` (e.g. `<Okra />`), or `null`. Words with `null` still show on the lesson page
+(with a 📖 page pointer) but are left out of the picture games.
 
 ### Note on content
 

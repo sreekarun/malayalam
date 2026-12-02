@@ -1,0 +1,108 @@
+/* Fonts, design tokens, page background and shared elements (buttons, dialogs, toast, animations). */
+/* Traditional-orthography Malayalam fonts from Swathanthra Malayalam Computing (SIL OFL), bundled for offline use */
+@font-face { font-family: 'Manjari'; src: url(../assets/fonts/Manjari-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Manjari'; src: url(../assets/fonts/Manjari-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Rachana'; src: url(../assets/fonts/Rachana-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Rachana'; src: url(../assets/fonts/Rachana-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Gayathri'; src: url(../assets/fonts/Gayathri-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Gayathri'; src: url(../assets/fonts/Gayathri-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+html[data-font='rachana'] { --mlfont: 'Rachana'; }
+html[data-font='gayathri'] { --mlfont: 'Gayathri'; }
+
+:root {
+  --mlfont: 'Manjari';
+  --gold: #f7c52b;
+  --gold-deep: #e0a800;
+  --leaf: #3c9d4e;
+  --sky: #e8f5ff;
+  --ink: #2b2118;
+  --ink-soft: #6b5d4f;
+  --paper: #fffaf0;
+  --card: #ffffff;
+  --line: #f0e4c8;
+  --right: #2fae66;
+  --wrong: #e5484d;
+  --radius: 20px;
+  --shadow: 0 4px 0 rgba(0, 0, 0, 0.08), 0 8px 24px rgba(120, 90, 20, 0.08);
+}
+html {
+  --ml: var(--mlfont), 'Manjari', system-ui, sans-serif;
+  --fun: var(--ml);
+}
+.font-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
+.font-pick label {
+  border: 2px solid var(--line); border-radius: 14px; padding: 8px 4px; text-align: center; cursor: pointer; background: #fff;
+}
+.font-pick label b { display: block; font-size: 24px; line-height: 1.4; }
+.font-pick label small { font-family: system-ui, sans-serif; font-size: 12px; color: var(--ink-soft); }
+.font-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.font-pick label:has(input:checked) { border-color: var(--leaf); background: #eafaf0; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--ml);
+  color: var(--ink);
+  background: var(--paper);
+  background-image: radial-gradient(circle at 10% 0%, #fff3c4 0, transparent 40%),
+    radial-gradient(circle at 100% 30%, #e5f6e8 0, transparent 35%);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #1d70e0; outline-offset: 2px; }
+
+.no-tr .tr, .no-en .en { display: none !important; }
+.pic-svg { display: inline-block; vertical-align: -0.12em; }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 8px 16px 64px; }
+
+
+/* ---------- Buttons & misc ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+  min-height: 50px; padding: 0 20px; border-radius: 999px; border: none;
+  background: var(--leaf); color: #fff; font-weight: 700; font-size: 18px;
+  box-shadow: 0 4px 0 #2a7337;
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2a7337; }
+.btn.ghost { background: #fff; color: var(--ink); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
+.btn.sm { min-height: 40px; font-size: 15px; }
+.btn .en { font-weight: 400; font-size: 14px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; justify-content: flex-end; }
+.row.center { justify-content: center; }
+
+.pop { animation: pop 0.3s; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%);
+  background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 16px;
+  max-width: min(92vw, 520px); font-size: 15px; transition: transform 0.3s, opacity 0.3s; z-index: 50; text-align: center;
+  opacity: 0; pointer-events: none;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(0.94); } 100% { transform: scale(1); } }
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+
+dialog {
+  border: none; border-radius: 24px; padding: 0; max-width: min(92vw, 420px); width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); background: var(--paper); color: var(--ink);
+}
+dialog::backdrop { background: rgba(40, 30, 10, 0.45); }
+dialog .dialog-body { padding: 22px; }
+dialog h2 { margin: 0 0 12px; font-family: var(--fun); }
+dialog h2 small { font-family: var(--ml); font-size: 14px; color: var(--ink-soft); }
+.switch { display: flex; gap: 10px; align-items: center; padding: 8px 0; font-size: 16px; }
+.switch input { width: 22px; height: 22px; accent-color: var(--leaf); }
+.note { font-size: 14px; color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

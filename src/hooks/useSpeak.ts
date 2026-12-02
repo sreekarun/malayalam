@@ -1,0 +1,18 @@
+import { useCallback } from 'react';
+import { speak } from '../lib/speech';
+import { useToast } from '../state/Toast';
+
+let warned = false;
+
+/** Speak Malayalam text; the first time no voice is available, explain why in a toast. */
+export function useSpeak() {
+  const toast = useToast();
+  return useCallback(
+    (text: string) => {
+      if (speak(text) || warned) return;
+      warned = true;
+      toast('ഈ ഉപകരണത്തിൽ മലയാളം ശബ്ദം ഇല്ല. Read it aloud together! (Chrome on Android usually has a Malayalam voice.)', 5000);
+    },
+    [toast],
+  );
+}

@@ -1,0 +1,15 @@
+
+/* ---------- Alphabet ---------- */
+.alpha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 10px; }
+.alpha-grid.c { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 520px; }
+.alpha-cell {
+  aspect-ratio: 1; border-radius: 16px; font-size: clamp(26px, 7vw, 36px); font-weight: 700;
+  background: #fff; border: 2px solid var(--line); box-shadow: var(--shadow);
+}
+.alpha-grid.v .alpha-cell { background: #ffeef6; border-color: #f7c0d9; }
+.alpha-grid.c .alpha-cell { background: #eef3ff; border-color: #c7d6fb; }
+.letter-card { text-align: center; position: relative; }
+.letter-card .close { position: absolute; right: 12px; top: 10px; border: none; background: none; font-size: 22px; }
+.big-letter { font-size: 140px; line-height: 1.2; font-weight: 700; color: #6a3b00; cursor: pointer; }
+.example { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 8px 16px; font-size: 26px; margin-bottom: 14px; }
+.example span { font-size: 40px; }
