@@ -70,6 +70,27 @@ export function HomePage() {
             </Link>
           ))}
         </div>
+
+        <footer className="credits">
+          <h2>കടപ്പാട് <small>Credits</small></h2>
+          <p>
+            Based on the <i>Kanikkonna</i> Book 1 textbook by{' '}
+            <a href="https://mm.kerala.gov.in/" target="_blank" rel="noopener noreferrer">
+              Malayalam Mission
+            </a>
+            , Department of Cultural Affairs, Government of Kerala.
+          </p>
+          <p>
+            Inspired by the Malayalam classes at{' '}
+            <a href="https://gamaatl.org/language-classes/" target="_blank" rel="noopener noreferrer">
+              GAMA Malayalam Academy
+            </a>{' '}
+            (Greater Atlanta Malayalee Association).
+          </p>
+          <p className="credits-note">
+            An independent companion for learners. It is not an official Malayalam Mission or GAMA product.
+          </p>
+        </footer>
       </main>
 
       <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />

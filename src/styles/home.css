@@ -23,3 +23,16 @@
 }
 .tool-card b { display: block; font-size: 19px; font-weight: 600; line-height: 1.3; }
 .tool-card small { color: var(--ink-2); font-size: 14px; }
+
+/* Credits at the foot of the home page */
+.credits {
+  margin-top: 48px; padding: 20px 24px; border-radius: var(--r-card);
+  background: rgba(255, 253, 249, 0.86); box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2); font-size: 14px; line-height: 1.6;
+}
+.credits h2 { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--ink); }
+.credits h2 small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+.credits p { margin: 0 0 4px; }
+.credits a { color: var(--gold-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.credits i { font-style: normal; font-weight: 600; color: var(--ink); }
+.credits-note { margin-top: 8px !important; font-size: 13px; color: var(--ink-3); }

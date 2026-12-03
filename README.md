@@ -133,6 +133,15 @@ anonymous events:
 
 Nothing is counted on `localhost`.
 
+### Credits
+
+- **[Malayalam Mission](https://mm.kerala.gov.in/)**, Department of Cultural Affairs, Government of Kerala,
+  created the *Kanikkonna* curriculum and Book 1 textbook that this app follows.
+- **[GAMA Malayalam Academy](https://gamaatl.org/language-classes/)** (Greater Atlanta Malayalee Association)
+  runs the Malayalam classes that inspired this app.
+
+This is an independent companion for learners. It is not an official Malayalam Mission or GAMA product.
+
 ### Note on content
 
 The textbook belongs to Malayalam Mission, Department of Cultural Affairs, Government of Kerala.
