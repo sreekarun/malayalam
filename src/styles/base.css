@@ -74,7 +74,11 @@ body {
    (not background-attachment: fixed) so it stays put on phones too. */
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  /* The kites fly in the margins, just outside the 980px content column (.wrap), so they never cover
+     text. On narrow screens there is no margin and they slip off the edges. */
   background:
+    url(../assets/img/kite-left.svg) no-repeat right calc(50vw + 490px) top 0 / auto var(--sky-h),
+    url(../assets/img/kite-right.svg) no-repeat left calc(50vw + 490px) top 0 / auto var(--sky-h),
     url(../assets/img/kerala-sky.svg) repeat-x center top / auto var(--sky-h),
     linear-gradient(180deg, #bfe2f7 0%, #d8eef8 22%, #ecf5f2 48%, #f4f2e6 74%, #eaf2dc 100%);
 }
