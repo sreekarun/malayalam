@@ -6,10 +6,14 @@
 .dots span.cur { background: var(--gold); box-shadow: none; transform: scale(1.33); }
 
 .q-prompt { text-align: center; margin: 24px 0; }
-.q-emoji { font-size: clamp(88px, 22vw, 128px); line-height: 1.1; }
+/* Emoji pictures use the emoji font's own metrics; with the Malayalam font's tall line box they sat high */
+.q-emoji, .opt-emoji, .mem-emoji { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; line-height: 1; }
+.q-emoji { font-size: clamp(88px, 22vw, 128px); }
 .q-emoji .icon { color: var(--ink-3); }
 .q-emoji.sm { font-size: 56px; }
-.q-word { font-size: clamp(40px, 10vw, 60px); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; }
+/* The word itself is centred; the speaker hangs off its right side */
+.q-word { font-size: clamp(40px, 10vw, 60px); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; position: relative; }
+.q-word .say-ico { position: absolute; left: 100%; margin-left: 12px; }
 .q-word.sm { font-size: 30px; }
 .say-ico { color: var(--ink-3); }
 .q-ask { font-size: 20px; margin: 8px 0 0; }
@@ -42,7 +46,7 @@
 .opt.wrong { background: var(--wrong-soft); box-shadow: inset 0 0 0 2px var(--wrong); animation: shake 0.35s var(--ease); opacity: 0.6; }
 .opt-ml { font-size: clamp(20px, 5vw, 28px); font-weight: 600; }
 .opt-ml.sm { font-size: clamp(16px, 4vw, 20px); }
-.opt-emoji { font-size: clamp(48px, 12vw, 64px); line-height: 1.1; }
+.opt-emoji { font-size: clamp(48px, 12vw, 64px); }
 .opt-emoji.sm { font-size: 40px; }
 .opt-letter { font-size: clamp(40px, 10vw, 56px); font-weight: 600; }
 .opt-en { font-size: 12px; color: var(--ink-2); }
@@ -110,4 +114,27 @@
   .opt { min-height: 84px; }
   .slot { width: 64px; height: 72px; font-size: 32px; }
   .tile { min-width: 60px; height: 60px; font-size: 28px; }
+}
+
+/* "Did you like it?" faces after a game, story or tracing attempt (counted in GoatCounter) */
+.feedback-faces { margin: 24px auto 0; text-align: center; }
+.feedback-faces .ff-q { margin: 0 0 8px; font-size: 18px; }
+.feedback-faces .ff-q .en { color: var(--ink-2); font-size: 14px; margin-left: 4px; }
+.ff-row { display: flex; justify-content: center; gap: 8px; }
+.ff-face {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 76px; padding: 8px 8px 6px;
+  border: none; border-radius: var(--r-control); background: transparent; color: var(--ink-2); font: inherit;
+  transition: transform var(--fast) var(--ease), background-color var(--fast) var(--ease), opacity var(--fast) var(--ease);
+}
+.ff-face:hover:not(:disabled) { background: var(--raised); }
+.ff-face:active:not(:disabled) { transform: scale(0.94); }
+.ff-face svg { transition: transform 300ms var(--ease); }
+.ff-face:hover:not(:disabled) svg { transform: translateY(-2px) rotate(-4deg); }
+.ff-face.on { background: var(--gold-soft); color: var(--ink); }
+.ff-face.on svg { animation: ff-pop 420ms var(--ease); }
+.ff-face:disabled:not(.on) { opacity: 0.35; }
+.ff-label { font-size: 14px; line-height: 1.2; }
+@keyframes ff-pop { 40% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) {
+  .ff-face svg, .ff-face.on svg { animation: none; transition: none; }
 }

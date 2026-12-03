@@ -1,5 +1,6 @@
 import { RotateCcw, Star, Undo2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { FeedbackFaces } from './FeedbackFaces';
 import { icon } from './icon';
 
 interface Props {
@@ -7,12 +8,14 @@ interface Props {
   total: number;
   onAgain: () => void;
   back: string;
+  /** Names the activity for the "Did you like it?" count, e.g. "game/picture" */
+  topic: string;
 }
 
 /** Twelve Kanikkonna petals that fall once when a round ends. */
 const PETALS = Array.from({ length: 12 }, (_, k) => ({ left: `${6 + ((k * 37) % 88)}%`, delay: `${(k % 6) * 0.12}s` }));
 
-export function FinishScreen({ score, total, onAgain, back }: Props) {
+export function FinishScreen({ score, total, onAgain, back, topic }: Props) {
   const perfect = score === total;
   const good = score >= total / 2;
   return (
@@ -38,6 +41,7 @@ export function FinishScreen({ score, total, onAgain, back }: Props) {
           <Undo2 {...icon(20)} /> തിരികെ <span className="en">Back</span>
         </Link>
       </div>
+      <FeedbackFaces topic={topic} />
     </main>
   );
 }

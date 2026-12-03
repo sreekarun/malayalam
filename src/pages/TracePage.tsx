@@ -8,6 +8,7 @@ import { TraceCanvas, type TraceCanvasHandle } from '../components/TraceCanvas';
 import { alphabet } from '../data/alphabet';
 import { lessonById } from '../data/lessons';
 import { aksharas } from '../lib/akshara';
+import { FeedbackFaces } from '../components/FeedbackFaces';
 import { trackEvent } from '../lib/analytics';
 import { sfx } from '../lib/sfx';
 import { traceFeedback, type TraceResult } from '../lib/trace';
@@ -107,6 +108,8 @@ export function TracePage() {
             </span>
           )}
         </p>
+        {/* Asked once a child has a scored attempt, and only once per alphabet set per visit */}
+        {result && result.stars > 0 && <FeedbackFaces topic={`trace/${set}`} />}
       </main>
     </>
   );

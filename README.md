@@ -122,7 +122,7 @@ tools/konna-garland.js         regenerates the garlands: npm run garland
 
 The live site counts visits with [GoatCounter](https://www.goatcounter.com), which sets no cookies and
 stores no personal data, so there is no consent banner. The dashboard is at https://sreekarun.goatcounter.com.
-Because routes live after the `#`, the app reports each screen itself (`src/lib/analytics.ts`), plus three
+Because routes live after the `#`, the app reports each screen itself (`src/lib/analytics.ts`), plus a few
 anonymous events:
 
 | Event | Meaning |
@@ -130,6 +130,8 @@ anonymous events:
 | `game/<kind>/finished`, `game/<kind>/perfect` | A game was finished, or finished with every answer right |
 | `story/<id>/finished` | A story was watched to the end |
 | `trace/<letter>/<n>-stars` | A tracing result, which shows the letters children find hardest |
+| `feedback/<activity>/<loved\|okay\|not-really>` | The "Did you like it?" faces after a game (`game/<kind>`), story (`story/<id>`) or tracing (`trace/<set>`). Asked once per activity per visit |
+| `elephant/visit`, `elephant/answer` | The trivia elephant came by, or a child revealed its answer |
 
 Nothing is counted on `localhost`.
 

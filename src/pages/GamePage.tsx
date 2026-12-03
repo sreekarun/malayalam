@@ -52,6 +52,7 @@ function GameRound({ kind, scope }: { kind: GameKind; scope: Scope }) {
           score={result.score}
           total={result.total}
           back={back}
+          topic={`game/${kind}`}
           onAgain={() => {
             setResult(null);
             setRound((r) => r + 1);

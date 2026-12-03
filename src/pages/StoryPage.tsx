@@ -7,6 +7,7 @@ import { TopBar } from '../components/TopBar';
 import { lessonById } from '../data/lessons';
 import { storyScenes } from '../data/stories';
 import { useSpeak } from '../hooks/useSpeak';
+import { FeedbackFaces } from '../components/FeedbackFaces';
 import { trackEvent } from '../lib/analytics';
 import { hasRecording, stopSpeaking } from '../lib/speech';
 import { bareWord, estimateMs, splitWords, wordAt } from '../lib/story';
@@ -134,6 +135,8 @@ function Story({ id }: { id: string | undefined }) {
             </div>
           )}
         </div>
+        {/* Below the picture, where there is room for it on a phone */}
+        {mode === 'done' && <FeedbackFaces topic={`story/${lesson.id}`} />}
 
         <p className="story-text" lang="ml">
           {words.map((w, k) => (
