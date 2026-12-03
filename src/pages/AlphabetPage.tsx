@@ -1,6 +1,9 @@
+import { PencilLine, Volume2, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { icon } from '../components/icon';
 import { Modal } from '../components/Modal';
+import { PageTag } from '../components/PageTag';
 import { Speakable } from '../components/Speakable';
 import { TopBar } from '../components/TopBar';
 import { alphabet, chillu, consonants, vowels } from '../data/alphabet';
@@ -23,7 +26,8 @@ export function AlphabetPage() {
       <TopBar title="അക്ഷരമാല" back="/" />
       <main className="wrap">
         <p className="lead">
-          📖 പേജ് 88 <span className="en">— tap a letter</span>
+          <PageTag pages={88} />
+          <span className="en">Tap a letter to hear it</span>
         </p>
         {SECTIONS.map((s) => (
           <section key={s.cls}>
@@ -52,7 +56,9 @@ export function AlphabetPage() {
       <Modal open={selected != null} onClose={() => setSelected(null)}>
         {selected && (
           <div className="letter-card">
-            <button type="button" className="close" aria-label="Close" onClick={() => setSelected(null)}>✕</button>
+            <button type="button" className="close" aria-label="Close" onClick={() => setSelected(null)}>
+              <X {...icon(20)} />
+            </button>
             <Speakable as="div" className="big-letter" text={selected.letter}>{selected.letter}</Speakable>
             {selected.example ? (
               <Speakable className="example" text={selected.example}>
@@ -63,8 +69,12 @@ export function AlphabetPage() {
               <p className="note en">This letter is rare in everyday words.</p>
             )}
             <div className="row center">
-              <Speakable className="btn ghost" text={selected.letter}>🔊</Speakable>
-              <Link className="btn" to={`/trace/alpha/${index}`}>✏️ എഴുതാം</Link>
+              <Speakable className="btn ghost" text={selected.letter}>
+                <Volume2 {...icon(20)} /> <span className="en">Hear</span>
+              </Speakable>
+              <Link className="btn" to={`/trace/alpha/${index}`}>
+                <PencilLine {...icon(20)} /> എഴുതാം
+              </Link>
             </div>
           </div>
         )}

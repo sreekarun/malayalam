@@ -1,7 +1,9 @@
 /* Question generators for the multiple-choice games, plus round builders for word-build and memory.
  * Kept free of component state so they can be unit-tested.
  */
+import { BookOpen, Volume2 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { icon } from '../components/icon';
 import { Speakable } from '../components/Speakable';
 import { plurals, riddles, sounds } from '../data/extras';
 import { aksharas } from '../lib/akshara';
@@ -58,7 +60,8 @@ export function pictureQuestions(scope: Scope): Question[] {
       prompt: (
         <>
           <Speakable as="div" className="q-word" text={t.ml}>
-            {t.ml} <span className="say-ico">🔊</span>
+            {t.ml}
+            <Volume2 {...icon(28)} className="icon say-ico" />
           </Speakable>
           <Ask ml="ചിത്രം ഏത്?" en="Which picture?" />
         </>
@@ -83,7 +86,7 @@ export function missingLetterQuestions(scope: Scope): Question[] {
       id: `miss-${t.ml}`,
       prompt: (
         <>
-          <div className="q-emoji">{t.pic ?? '📖'}</div>
+          <div className="q-emoji">{t.pic ?? <BookOpen size={96} strokeWidth={1.25} className="icon" aria-hidden />}</div>
           <div className="q-word">
             {parts.map((p, i) => (i === hidden ? <span key={i} className="blank">?</span> : <span key={i}>{p}</span>))}
           </div>
@@ -146,7 +149,8 @@ export function riddleQuestions(): Question[] {
     prompt: (
       <>
         <Speakable as="div" className="riddle" text={t.q}>
-          “{t.q}” <span className="say-ico">🔊</span>
+          “{t.q}”
+          <Volume2 {...icon(28)} className="icon say-ico" />
         </Speakable>
         <Ask en={`${t.en} What is it?`} />
       </>

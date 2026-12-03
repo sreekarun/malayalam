@@ -1,5 +1,7 @@
+import { ChevronLeft, ChevronRight, Eraser, Volume2 } from 'lucide-react';
 import { useRef, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { icon } from '../components/icon';
 import { Speakable } from '../components/Speakable';
 import { TopBar } from '../components/TopBar';
 import { TraceCanvas, type TraceCanvasHandle } from '../components/TraceCanvas';
@@ -39,7 +41,7 @@ export function TracePage() {
       <TopBar title={title} back={back} />
       <main className="wrap trace">
         <p className="lead">
-          വിരൽ കൊണ്ട് എഴുതി നോക്കൂ <span className="en">— trace over the letters with your finger</span>
+          വിരൽ കൊണ്ട് എഴുതി നോക്കൂ <span className="en">· Trace over the letters with your finger</span>
         </p>
         <TraceCanvas ref={canvas} text={text} fontFamily={FONT_NAMES[font]} penColor={pen} />
         <div className="pens">
@@ -55,12 +57,18 @@ export function TracePage() {
           ))}
         </div>
         <div className="row center trace-ctrls">
-          <Link className="btn ghost" to={`/trace/${set}/${(i - 1 + n) % n}`} aria-label="Previous">◀</Link>
-          <Speakable className="btn ghost" text={text}>🔊</Speakable>
+          <Link className="btn ghost" to={`/trace/${set}/${(i - 1 + n) % n}`} aria-label="Previous">
+            <ChevronLeft {...icon(20)} />
+          </Link>
+          <Speakable className="btn ghost" text={text}>
+            <Volume2 {...icon(20)} /> <span className="en">Hear</span>
+          </Speakable>
           <button type="button" className="btn ghost" onClick={() => canvas.current?.clear()}>
-            🧽 <span className="en">Clear</span>
+            <Eraser {...icon(20)} /> <span className="en">Clear</span>
           </button>
-          <Link className="btn" to={`/trace/${set}/${(i + 1) % n}`} aria-label="Next">▶</Link>
+          <Link className="btn" to={`/trace/${set}/${(i + 1) % n}`} aria-label="Next">
+            <ChevronRight {...icon(20)} />
+          </Link>
         </div>
         <p className="counter">
           {i + 1} / {n}

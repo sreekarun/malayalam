@@ -1,14 +1,18 @@
-import type { CSSProperties } from 'react';
+import { Settings } from 'lucide-react';
+import type { ComponentType, CSSProperties } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AlphabetArt, GamesArt, TraceArt } from '../components/GameArt';
+import { icon } from '../components/icon';
+import { PageTag } from '../components/PageTag';
 import { SettingsDialog } from '../components/SettingsDialog';
 import { StarsBadge } from '../components/StarsBadge';
 import { lessons } from '../data/lessons';
 
-const TOOLS = [
-  { to: '/alphabet', icon: '🔤', ml: 'അക്ഷരമാല', en: 'Alphabet', color: '#9b5de5' },
-  { to: '/trace/alpha/0', icon: '✏️', ml: 'എഴുതാം', en: 'Trace letters', color: '#f15bb5' },
-  { to: '/games', icon: '🎮', ml: 'കളികൾ', en: 'All games', color: '#00a6a6' },
+const TOOLS: { to: string; ml: string; en: string; Art: ComponentType }[] = [
+  { to: '/alphabet', Art: AlphabetArt, ml: 'അക്ഷരമാല', en: 'Alphabet' },
+  { to: '/trace/alpha/0', Art: TraceArt, ml: 'എഴുതാം', en: 'Trace letters' },
+  { to: '/games', Art: GamesArt, ml: 'കളികൾ', en: 'All games' },
 ];
 
 export function HomePage() {
@@ -20,16 +24,14 @@ export function HomePage() {
         <div className="hero-row">
           <div>
             <h1 className="hero-title">
-              കണിക്കൊന്ന <span>കൂട്ടുകാരൻ</span>
+              കണിക്കൊന്ന <span>പഠനസഹായി</span>
             </h1>
-            <p className="hero-sub">
-              A play-along companion for <i>Kanikkonna</i> Book 1
-            </p>
+            <p className="hero-sub">Hear, match and trace the words of Kanikkonna Book 1</p>
           </div>
           <div className="hero-actions">
             <StarsBadge big />
             <button type="button" className="btn-round" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
-              ⚙️
+              <Settings {...icon(20)} />
             </button>
           </div>
         </div>
@@ -43,10 +45,13 @@ export function HomePage() {
           {lessons.map((l) => (
             <Link key={l.id} className="lesson-card" to={`/lesson/${l.id}`} style={{ '--c': l.color } as CSSProperties}>
               <span className="lesson-icon">{l.icon}</span>
-              <span className="lesson-num">ഇതൾ {l.id}</span>
+              <span className="lesson-num">
+                <span className="lesson-dot" />
+                ഇതൾ {l.id}
+              </span>
               <span className="lesson-title">{l.title}</span>
               <span className="lesson-en en">{l.en}</span>
-              <span className="lesson-pages">📖 {l.pages}</span>
+              <PageTag pages={l.pages} />
             </Link>
           ))}
         </div>
@@ -55,11 +60,13 @@ export function HomePage() {
           കൂടുതൽ <small className="en">More</small>
         </h2>
         <div className="tool-grid">
-          {TOOLS.map((t) => (
-            <Link key={t.to} className="tool-card" to={t.to} style={{ '--c': t.color } as CSSProperties}>
-              <span>{t.icon}</span>
-              <b>{t.ml}</b>
-              <small className="en">{t.en}</small>
+          {TOOLS.map(({ to, ml, en, Art }) => (
+            <Link key={to} className="tool-card" to={to}>
+              <Art />
+              <span>
+                <b>{ml}</b>
+                <small className="en">{en}</small>
+              </span>
             </Link>
           ))}
         </div>

@@ -1,11 +1,15 @@
 /* ---------- Trace ---------- */
 .trace { max-width: 640px; text-align: center; }
+.trace .lead { justify-content: center; margin-bottom: 16px; }
 .canvas-box {
-  width: 100%; aspect-ratio: 4 / 3; background: #fffdf7; border-radius: 24px;
-  border: 3px solid var(--line); box-shadow: var(--shadow); overflow: hidden;
+  width: 100%; aspect-ratio: 4 / 3; background: #fffefb; border-radius: var(--r-panel);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow); overflow: hidden;
 }
 .trace-pad { width: 100%; height: 100%; touch-action: none; display: block; cursor: crosshair; }
-.pens { display: flex; justify-content: center; gap: 12px; margin: 14px 0 4px; }
-.pen { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; background: var(--pen); box-shadow: 0 0 0 2px var(--line); }
-.pen.on { box-shadow: 0 0 0 3px var(--ink); }
-.counter { color: var(--ink-soft); }
+.pens { display: flex; justify-content: center; gap: 12px; margin: 16px 0 0; }
+.pen {
+  width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--card); background: var(--pen);
+  box-shadow: 0 0 0 1px var(--line-strong); transition: box-shadow var(--fast) var(--ease);
+}
+.pen.on { box-shadow: 0 0 0 2px var(--ink); }
+.counter { color: var(--ink-2); font-variant-numeric: tabular-nums; margin-top: 12px; }

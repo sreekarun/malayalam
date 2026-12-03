@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 340" width="1600" height="340">
+  <!-- Original illustration (drawn for this app): a Kerala backwater village. Misty Western Ghats,
+       tea hills, a tiled-roof house with banana plants, a Chinese fishing net, a kettuvallam houseboat,
+       a canoe, ducks, water lilies, paddy fields, coconut palms and a Kanikkonna tree.
+       Tiles horizontally: every layer starts and ends at the same height. -->
+  <style>
+    .boat { animation: drift 18s ease-in-out infinite alternate; }
+    .canoe { animation: paddle 34s linear infinite; }
+    .oar { transform-box: fill-box; transform-origin: 50% 0; animation: row 1.8s ease-in-out infinite alternate; }
+    .ducks { animation: bob 2.4s ease-in-out infinite alternate; }
+    .shim { animation: shim 3.2s ease-in-out infinite; }
+    .fronds { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 7s ease-in-out infinite alternate; }
+    .leaf { transform-box: fill-box; transform-origin: 0 100%; animation: sway 5s ease-in-out infinite alternate; }
+    .net { transform-box: fill-box; transform-origin: 0 100%; animation: dip 12s ease-in-out infinite; }
+    .smoke { animation: smoke 4s ease-out infinite; }
+    @keyframes drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+    @keyframes paddle { from { transform: translateX(-260px); } to { transform: translateX(260px); } }
+    @keyframes row { from { transform: rotate(-18deg); } to { transform: rotate(14deg); } }
+    @keyframes bob { to { transform: translateY(2px); } }
+    @keyframes shim { 50% { opacity: 0.15; } }
+    @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+    @keyframes dip { 0%, 30%, 100% { transform: rotate(0); } 50%, 80% { transform: rotate(7deg); } }
+    @keyframes smoke { from { transform: translateY(0); opacity: 0; } 30% { opacity: 0.6; } to { transform: translateY(-26px); opacity: 0; } }
+    .dancer { transform-box: fill-box; transform-origin: 50% 100%; animation: dance 2.4s ease-in-out infinite alternate; }
+    .whirl { transform-box: fill-box; transform-origin: 50% 100%; animation: whirl 1.5s ease-in-out infinite alternate; }
+    .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 0.45s ease-in-out infinite alternate; }
+    @keyframes dance { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-1px); } }
+    @keyframes whirl { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+    @keyframes flicker { from { transform: scale(0.85, 0.8); } to { transform: scale(1.1, 1.15); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe4ee"/>
+      <stop offset="1" stop-color="#93cbdc"/>
+    </linearGradient>
+    <!-- coconut palm, base at 0,0 -->
+    <g id="palm">
+      <path d="M0 0 Q-8 -52 6 -106" fill="none" stroke="#9a7650" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-2 -20 l7 -1 M-4 -40 l7 -1 M-3 -60 l7 -1 M0 -80 l7 -1" stroke="#7e5d3c" stroke-width="1.5"/>
+      <g class="fronds">
+        <path d="M6 -106 Q-22 -124 -50 -96 Q-24 -112 6 -103 Z" fill="#3f8f4a"/>
+        <path d="M6 -106 Q-16 -110 -40 -76 Q-14 -100 6 -102 Z" fill="#4fa257"/>
+        <path d="M6 -106 Q36 -126 58 -98 Q32 -114 6 -103 Z" fill="#3f8f4a"/>
+        <path d="M6 -106 Q30 -110 50 -76 Q26 -100 6 -102 Z" fill="#4fa257"/>
+        <path d="M6 -106 Q-6 -136 -26 -140 Q-4 -128 4 -105 Z" fill="#57ad5f"/>
+        <path d="M6 -106 Q22 -136 40 -138 Q20 -126 8 -105 Z" fill="#57ad5f"/>
+        <circle cx="2" cy="-101" r="4" fill="#8a6a2e"/>
+        <circle cx="9" cy="-100" r="4" fill="#9b7a36"/>
+        <circle cx="5" cy="-95" r="4" fill="#8a6a2e"/>
+      </g>
+    </g>
+    <!-- banana plant, base at 0,0 -->
+    <g id="banana">
+      <path d="M-3 0 L-2 -38 L2 -38 L3 0 Z" fill="#7aa64a"/>
+      <g class="leaf">
+        <path d="M0 -38 Q-26 -52 -44 -36 Q-22 -42 0 -34 Z" fill="#6cbf5a"/>
+        <path d="M0 -38 Q22 -60 46 -48 Q22 -46 0 -34 Z" fill="#5fae4e"/>
+        <path d="M0 -38 Q-6 -66 -22 -76 Q-2 -62 2 -38 Z" fill="#78c865"/>
+        <path d="M0 -38 Q12 -70 30 -74 Q12 -58 2 -38 Z" fill="#6cbf5a"/>
+      </g>
+    </g>
+    <!-- Kanikkonna tree with hanging golden flower chains, base at 0,0 -->
+    <g id="konna">
+      <path d="M-5 0 Q-2 -30 -3 -52 L3 -52 Q2 -30 5 0 Z" fill="#8b5a2b"/>
+      <path d="M0 -40 Q-14 -48 -22 -60 M1 -44 Q14 -52 22 -62" fill="none" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="-20" cy="-70" r="20" fill="#5aa25a"/>
+      <circle cx="18" cy="-72" r="22" fill="#5aa25a"/>
+      <circle cx="0" cy="-88" r="22" fill="#67b065"/>
+      <g fill="#f5c518">
+        <circle cx="-30.6" cy="-60" r="2.8"/><circle cx="-29.4" cy="-55.8" r="2.5"/><circle cx="-30.6" cy="-51.6" r="2.2"/><circle cx="-29.4" cy="-47.4" r="1.9"/>
+        <circle cx="-18.6" cy="-58" r="2.8"/><circle cx="-17.4" cy="-53.8" r="2.5"/><circle cx="-18.6" cy="-49.6" r="2.2"/><circle cx="-17.4" cy="-45.4" r="1.9"/><circle cx="-18.6" cy="-41.2" r="1.6"/>
+        <circle cx="-6.6" cy="-64" r="2.8"/><circle cx="-5.4" cy="-59.8" r="2.5"/><circle cx="-6.6" cy="-55.6" r="2.2"/><circle cx="-5.4" cy="-51.4" r="1.9"/>
+        <circle cx="7.4" cy="-60" r="2.8"/><circle cx="8.6" cy="-55.8" r="2.5"/><circle cx="7.4" cy="-51.6" r="2.2"/><circle cx="8.6" cy="-47.4" r="1.9"/><circle cx="7.4" cy="-43.2" r="1.6"/>
+        <circle cx="21.4" cy="-62" r="2.8"/><circle cx="22.6" cy="-57.8" r="2.5"/><circle cx="21.4" cy="-53.6" r="2.2"/><circle cx="22.6" cy="-49.4" r="1.9"/>
+        <circle cx="33.4" cy="-66" r="2.8"/><circle cx="34.6" cy="-61.8" r="2.5"/><circle cx="33.4" cy="-57.6" r="2.2"/>
+        <circle cx="-12.6" cy="-86" r="2.8"/><circle cx="-11.4" cy="-81.8" r="2.5"/><circle cx="-12.6" cy="-77.6" r="2.2"/>
+        <circle cx="13.4" cy="-88" r="2.8"/><circle cx="14.6" cy="-83.8" r="2.5"/><circle cx="13.4" cy="-79.6" r="2.2"/>
+      </g>
+    </g>
+    <!-- water lily pad with a pink flower -->
+    <g id="lily">
+      <ellipse cx="0" cy="0" rx="9" ry="3" fill="#5fae4e"/>
+      <path d="M-3 -1 L0 -7 L3 -1 Z M-6 -1 L-4 -5 L-1 -1 Z M6 -1 L4 -5 L1 -1 Z" fill="#f49ac1"/>
+    </g>
+    <!-- audience, seen from behind. Clothing colour comes from the <use> fill. Base at 0,0 -->
+    <g id="sitter">
+      <path d="M-5.5 0 Q-6.5 -9 0 -10.5 Q6.5 -9 5.5 0 Z"/>
+      <circle cx="0" cy="-13.5" r="3.6" fill="#2b211a"/>
+    </g>
+    <g id="sitter-bun">
+      <path d="M-5.5 0 Q-6.5 -9 0 -10.5 Q6.5 -9 5.5 0 Z"/>
+      <circle cx="0" cy="-13.5" r="3.6" fill="#2b211a"/>
+      <circle cx="0" cy="-10.6" r="2.2" fill="#2b211a"/>
+      <path d="M-2.6 -10.4 Q0 -8.4 2.6 -10.4" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="0.8 0.7"/>
+    </g>
+    <g id="stander">
+      <rect x="-4" y="-8" width="8" height="8" rx="1" fill="#f6f1e4"/>
+      <path d="M-4.5 -7.5 L-5 -17 Q0 -20 5 -17 L4.5 -7.5 Z"/>
+      <circle cx="0" cy="-22" r="3.4" fill="#2b211a"/>
+    </g>
+    <!-- duck -->
+    <g id="duck">
+      <ellipse cx="0" cy="0" rx="7" ry="4" fill="#fff"/>
+      <circle cx="6" cy="-4" r="3" fill="#fff"/>
+      <path d="M9 -4 L12 -3.5 L9 -2.5 Z" fill="#f28c28"/>
+      <circle cx="6.5" cy="-4.6" r="0.6" fill="#333"/>
+    </g>
+  </defs>
+
+  <!-- Western Ghats, misty -->
+  <path d="M0 176 Q70 120 150 146 Q220 96 310 132 Q380 108 450 140 Q540 92 640 134 Q720 112 800 140 Q880 96 980 128 Q1060 106 1140 138 Q1230 90 1330 130 Q1410 110 1480 142 Q1550 128 1600 176 V340 H0 Z" fill="#cddfe3"/>
+  <path d="M0 196 Q120 150 260 176 T540 168 T820 176 T1100 162 T1380 174 T1600 196 V340 H0 Z" fill="#bcd9c4"/>
+
+  <!-- tea hills with rows -->
+  <path d="M0 214 Q160 176 340 196 Q520 168 700 198 Q880 172 1060 196 Q1240 170 1420 198 Q1520 188 1600 214 V340 H0 Z" fill="#a6d39c"/>
+  <g fill="none" stroke="#8fc286" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+    <path d="M60 206 Q200 186 330 200 M80 214 Q220 196 340 208"/>
+    <path d="M400 200 Q540 178 690 202 M420 208 Q560 188 700 210"/>
+    <path d="M760 198 Q900 180 1050 200 M780 206 Q920 188 1060 208"/>
+    <path d="M1120 198 Q1260 178 1410 202 M1140 206 Q1280 188 1420 210"/>
+  </g>
+
+  <!-- far bank with a row of small palms -->
+  <path d="M0 230 Q400 222 800 228 T1600 230 V340 H0 Z" fill="#8fc485"/>
+  <g opacity="0.8">
+    <use xlink:href="#palm" transform="translate(30 230) scale(0.36)"/>
+    <use xlink:href="#palm" transform="translate(200 228) scale(0.42)"/>
+    <use xlink:href="#palm" transform="translate(226 229) scale(0.32)"/>
+    <use xlink:href="#palm" transform="translate(420 227) scale(0.4)"/>
+    <use xlink:href="#palm" transform="translate(690 228) scale(0.36)"/>
+    <use xlink:href="#palm" transform="translate(990 228) scale(0.42)"/>
+    <use xlink:href="#palm" transform="translate(1016 229) scale(0.32)"/>
+    <use xlink:href="#palm" transform="translate(1300 229) scale(0.4)"/>
+    <use xlink:href="#palm" transform="translate(1560 230) scale(0.36)"/>
+  </g>
+
+  <!-- backwater -->
+  <rect x="0" y="232" width="1600" height="46" fill="url(#water)"/>
+  <rect x="0" y="232" width="1600" height="3" fill="#d4eef4"/>
+  <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75">
+    <path class="shim" d="M120 248 h40 M560 256 h30 M1240 250 h44 M1440 262 h28 M300 270 h22"/>
+    <path class="shim" style="animation-delay:1.6s" d="M330 262 h34 M690 246 h26 M1360 270 h36 M30 264 h24 M1060 268 h30"/>
+  </g>
+  <use xlink:href="#lily" transform="translate(250 266)"/>
+  <use xlink:href="#lily" transform="translate(274 272) scale(0.8)"/>
+  <use xlink:href="#lily" transform="translate(1380 262)"/>
+  <use xlink:href="#lily" transform="translate(1012 272) scale(0.9)"/>
+
+  <!-- ducks -->
+  <g class="ducks">
+    <use xlink:href="#duck" transform="translate(380 258)"/>
+    <use xlink:href="#duck" transform="translate(400 262) scale(0.85)"/>
+    <use xlink:href="#duck" transform="translate(418 257) scale(0.75)"/>
+  </g>
+
+  <!-- Chinese fishing net (cheenavala) leaning out from the far bank -->
+  <g transform="translate(1130 234)">
+    <path d="M-10 0 H14" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>
+    <g class="net">
+      <path d="M0 0 L58 -66" stroke="#6b4a2a" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M58 -66 L36 -18 M58 -66 L50 -14 M58 -66 L68 -14 M58 -66 L82 -18" stroke="#6b4a2a" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M36 -18 Q59 -2 82 -18 L68 -14 Q59 -8 50 -14 Z" fill="#d8c79c" opacity="0.85"/>
+      <path d="M36 -18 Q59 -2 82 -18" fill="none" stroke="#8a7350" stroke-width="1.2"/>
+      <path d="M44 -14 L46 -10 M52 -12 L53 -7 M60 -12 L60 -6 M68 -12 L67 -7 M75 -14 L73 -10" stroke="#a89670" stroke-width="0.8"/>
+    </g>
+    <path d="M0 0 L-14 -26" stroke="#8a7a68" stroke-width="1"/>
+    <circle cx="-14" cy="-26" r="4" fill="#8a7a68"/>
+    <circle cx="-8" cy="-20" r="3" fill="#8a7a68"/>
+  </g>
+
+  <!-- kettuvallam (houseboat) -->
+  <g class="boat">
+    <ellipse cx="800" cy="270" rx="86" ry="4" fill="#86bfd0"/>
+    <path d="M708 256 Q730 268 800 268 Q870 268 892 256 Q884 264 870 268 L730 268 Q716 264 708 256 Z" fill="#5e3a1f"/>
+    <path d="M714 254 Q736 264 800 264 Q864 264 886 254 L878 262 Q860 268 800 268 Q740 268 722 262 Z" fill="#7a4a26"/>
+    <path d="M744 256 Q746 224 800 222 Q854 224 856 256 Z" fill="#d9a865"/>
+    <g stroke="#b98a4a" stroke-width="1.5">
+      <path d="M760 254 Q762 234 770 228 M780 254 Q781 228 786 224 M800 254 V222 M820 254 Q819 228 814 224 M840 254 Q838 234 830 228"/>
+    </g>
+    <path d="M748 244 H852" stroke="#b98a4a" stroke-width="1.5"/>
+    <rect x="764" y="246" width="10" height="7" rx="1" fill="#5e3a1f"/>
+    <rect x="795" y="246" width="10" height="7" rx="1" fill="#5e3a1f"/>
+    <rect x="826" y="246" width="10" height="7" rx="1" fill="#5e3a1f"/>
+    <path d="M884 254 L898 234" stroke="#5e3a1f" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- canoe with a rower, crossing slowly -->
+  <g class="canoe">
+    <g transform="translate(980 262)">
+      <path d="M-30 0 Q0 8 30 0 Q26 5 18 6 L-18 6 Q-26 5 -30 0 Z" fill="#6b4425"/>
+      <path d="M-2 -1 L-2 -12" stroke="#3b6fb3" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-2" cy="-16" r="3.4" fill="#a86b40"/>
+      <path d="M-6 -18 Q-2 -23 2 -18 Z" fill="#f2e3b8"/>
+      <g class="oar"><path d="M2 -10 L14 6" stroke="#8b5a2b" stroke-width="1.8" stroke-linecap="round"/></g>
+    </g>
+  </g>
+
+  <!-- near bank and paddy field -->
+  <path d="M0 274 Q200 266 400 272 T800 270 T1200 272 T1600 274 V340 H0 Z" fill="#9fd38a"/>
+  <g stroke="#7fbf6a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 11">
+    <path d="M0 290 H1600"/>
+    <path d="M6 304 H1600"/>
+    <path d="M0 318 H1600"/>
+    <path d="M6 332 H1600"/>
+  </g>
+  <path d="M640 340 Q660 306 700 290 Q740 278 800 276" fill="none" stroke="#cdb98c" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Kerala house: tiled roof, white walls, wooden veranda -->
+  <g transform="translate(470 282)">
+    <path class="smoke" d="M42 -70 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="#d6d6d6" stroke-width="3" stroke-linecap="round"/>
+    <rect x="38" y="-68" width="8" height="14" fill="#9a4a2a"/>
+    <rect x="-46" y="-34" width="92" height="34" fill="#fbf4e6"/>
+    <rect x="-46" y="-4" width="92" height="4" fill="#d9c9a8"/>
+    <rect x="-10" y="-26" width="20" height="26" fill="#7a4a26"/>
+    <rect x="-36" y="-24" width="14" height="12" fill="#5e3a1f"/>
+    <rect x="22" y="-24" width="14" height="12" fill="#5e3a1f"/>
+    <path d="M-36 -18 H-22 M22 -18 H36" stroke="#c9a46a" stroke-width="1"/>
+    <path d="M-62 -30 L0 -64 L62 -30 L54 -28 L0 -56 L-54 -28 Z" fill="#a8452a"/>
+    <path d="M-54 -28 L0 -56 L54 -28 L50 -34 L0 -58 L-50 -34 Z" fill="#c0573a"/>
+    <path d="M-40 -36 L0 -57 L40 -36 M-26 -43 L0 -57 L26 -43" stroke="#9a3f25" stroke-width="1" fill="none"/>
+    <path d="M-10 -58 L0 -70 L10 -58 Z" fill="#a8452a"/>
+    <path d="M-44 -30 V-2 M44 -30 V-2" stroke="#8b5a2b" stroke-width="3"/>
+  </g>
+  <use xlink:href="#banana" transform="translate(394 282) scale(0.95)"/>
+  <use xlink:href="#banana" transform="translate(548 284) scale(0.8)"/>
+
+  <!-- egret in the paddy -->
+  <g transform="translate(1180 300)">
+    <path d="M-2 0 L-4 10 M3 0 L4 10" stroke="#555" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-4" rx="9" ry="5" fill="#fff"/>
+    <path d="M6 -6 Q10 -14 8 -20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M9 -21 L16 -19 L9 -18 Z" fill="#f2b705"/>
+  </g>
+
+
+  <!-- Kathakali on a small tiled-roof stage, with a nilavilakku lamp and an audience -->
+  <g transform="translate(1040 290)">
+    <rect x="-40" y="-8" width="80" height="8" fill="#8b5a2b"/>
+    <rect x="-42" y="-11" width="84" height="4" rx="1" fill="#a8713a"/>
+    <rect x="-37" y="-60" width="4" height="50" fill="#7a4a26"/>
+    <rect x="33" y="-60" width="4" height="50" fill="#7a4a26"/>
+    <rect x="-33" y="-58" width="66" height="47" fill="#f4e2bd" opacity="0.6"/>
+    <path d="M-48 -58 L0 -82 L48 -58 L42 -56 L0 -76 L-42 -56 Z" fill="#a8452a"/>
+    <path d="M-42 -56 L0 -76 L42 -56 L38 -61 L0 -79 L-38 -61 Z" fill="#c0573a"/>
+    <path d="M-8 -77 L0 -88 L8 -77 Z" fill="#a8452a"/>
+    <g class="dancer">
+      <path d="M-17 -11 Q-19 -27 -6 -31 H6 Q19 -27 17 -11 Z" fill="#ffffff" stroke="#e2dccf" stroke-width="0.8"/>
+      <path d="M-17 -15 Q0 -11 17 -15 M-15 -21 Q0 -17 15 -21" fill="none" stroke="#d64545" stroke-width="1.6"/>
+      <rect x="-5.5" y="-43" width="11" height="13" rx="2" fill="#c0392b"/>
+      <path d="M-5 -41 L-13 -36 L-18 -42 M5 -41 L13 -47 L17 -54" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-18" cy="-42" r="1.8" fill="#f2b705"/>
+      <circle cx="17" cy="-54" r="1.8" fill="#f2b705"/>
+      <circle cx="0" cy="-52" r="11" fill="#f2b705" stroke="#c99504" stroke-width="1"/>
+      <circle cx="0" cy="-52" r="7.5" fill="#c0392b"/>
+      <ellipse cx="0" cy="-46.5" rx="6" ry="6.6" fill="#ffffff"/>
+      <ellipse cx="0" cy="-47" rx="4.4" ry="5.2" fill="#3fae4a"/>
+      <path d="M-2.4 -48.5 h1.4 M1 -48.5 h1.4" stroke="#c0392b" stroke-width="1" stroke-linecap="round"/>
+      <path d="M-1.6 -44.2 Q0 -43.2 1.6 -44.2" stroke="#c0392b" stroke-width="0.9" fill="none"/>
+      <path d="M-5 -56 L0 -66 L5 -56 Z" fill="#f2b705" stroke="#c99504" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(-50 0)">
+      <ellipse cx="0" cy="0" rx="6" ry="1.8" fill="#b98900"/>
+      <path d="M-1.2 0 V-18 M1.2 0 V-18" stroke="#d4a017" stroke-width="1.6"/>
+      <path d="M-6 -18 Q0 -14 6 -18 Z" fill="#d4a017"/>
+      <path class="flame" d="M0 -19 Q-2.6 -23 0 -28 Q2.6 -23 0 -19 Z" fill="#ff9f1c"/>
+    </g>
+    <!-- audience sitting on the grass in front of the stage -->
+    <use xlink:href="#sitter" transform="translate(-30 18)" fill="#3d7be0"/>
+    <use xlink:href="#sitter-bun" transform="translate(-17 20)" fill="#2f9e5b"/>
+    <use xlink:href="#sitter" transform="translate(-6 19) scale(0.72)" fill="#f2b705"/>
+    <use xlink:href="#sitter" transform="translate(6 20)" fill="#f6f1e4"/>
+    <use xlink:href="#sitter-bun" transform="translate(19 19)" fill="#e8577e"/>
+    <use xlink:href="#sitter" transform="translate(32 18)" fill="#8a5a00"/>
+  </g>
+
+  <!-- Theyyam in a sandy courtyard between two torches -->
+  <g transform="translate(222 290)">
+    <ellipse cx="0" cy="0" rx="40" ry="5" fill="#dcc690"/>
+    <g>
+      <path d="M-30 0 V-26 M30 0 V-26" stroke="#6b4a2a" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="flame" d="M-30 -26 Q-34 -32 -30 -40 Q-26 -32 -30 -26 Z" fill="#ff7a1a"/>
+      <path class="flame" d="M30 -26 Q26 -32 30 -40 Q34 -32 30 -26 Z" fill="#ff7a1a"/>
+    </g>
+    <!-- villagers standing round the courtyard, and a child sitting in front -->
+    <use xlink:href="#stander" transform="translate(-50 0)" fill="#3d7be0"/>
+    <use xlink:href="#stander" transform="translate(-60 2) scale(0.95)" fill="#2f9e5b"/>
+    <use xlink:href="#stander" transform="translate(-42 3) scale(0.7)" fill="#f2b705"/>
+    <use xlink:href="#stander" transform="translate(48 1)" fill="#e8577e"/>
+    <use xlink:href="#stander" transform="translate(58 0) scale(0.97)" fill="#f6f1e4"/>
+    <use xlink:href="#sitter" transform="translate(-8 16) scale(0.75)" fill="#e63946"/>
+    <use xlink:href="#sitter-bun" transform="translate(8 17)" fill="#3d7be0"/>
+    <g class="whirl">
+      <circle cx="0" cy="-50" r="22" fill="#c0392b"/>
+      <circle cx="0" cy="-50" r="19" fill="none" stroke="#fff4c2" stroke-width="2" stroke-dasharray="2 3"/>
+      <circle cx="0" cy="-50" r="15" fill="#f2b705"/>
+      <circle cx="0" cy="-50" r="11" fill="#c0392b"/>
+      <path d="M-22 -2 Q-18 -20 -7 -24 H7 Q18 -20 22 -2 Z" fill="#e9d27a"/>
+      <path d="M-18 -3 L-8 -22 M-11 -2 L-4 -23 M-4 -2 L-1 -23 M4 -2 L1 -23 M11 -2 L4 -23 M18 -3 L8 -22" stroke="#c9ad48" stroke-width="1"/>
+      <rect x="-8" y="-26" width="16" height="4" rx="1" fill="#c0392b"/>
+      <rect x="-6" y="-37" width="12" height="12" rx="2" fill="#e8572a"/>
+      <path d="M-6 -35 L-14 -28 M6 -35 L14 -28" stroke="#e8572a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-4 -33 Q0 -29 4 -33" fill="none" stroke="#fff4c2" stroke-width="1.4"/>
+      <ellipse cx="0" cy="-43" rx="5" ry="6" fill="#e8572a"/>
+      <path d="M-3.5 -45 Q0 -47 3.5 -45 M-3 -40.5 Q0 -38.8 3 -40.5" fill="none" stroke="#f2b705" stroke-width="0.9"/>
+      <circle cx="-1.8" cy="-43.5" r="0.7" fill="#1f1b16"/><circle cx="1.8" cy="-43.5" r="0.7" fill="#1f1b16"/>
+    </g>
+  </g>
+
+  <!-- near palms and the Kanikkonna tree -->
+  <use xlink:href="#palm" transform="translate(70 282) scale(1)"/>
+  <use xlink:href="#palm" transform="translate(130 284) scale(0.8)"/>
+  <use xlink:href="#konna" transform="translate(335 280) scale(0.95)"/>
+  <use xlink:href="#palm" transform="translate(940 284) scale(0.72)"/>
+  <use xlink:href="#konna" transform="translate(1290 282) scale(0.8)"/>
+  <use xlink:href="#palm" transform="translate(1440 282) scale(1.02)"/>
+  <use xlink:href="#palm" transform="translate(1502 284) scale(0.76)"/>
+</svg>

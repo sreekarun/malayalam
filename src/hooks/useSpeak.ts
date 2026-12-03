@@ -12,7 +12,7 @@ export function useSpeak() {
       if (speak(text, handlers)) return true;
       if (warned) return false;
       warned = true;
-      toast('ഈ ഉപകരണത്തിൽ മലയാളം ശബ്ദം ഇല്ല. Read it aloud together! (Chrome on Android usually has a Malayalam voice.)', 5000);
+      toast('ഈ ഉപകരണത്തിൽ മലയാളം ശബ്ദം ഇല്ല. Read it aloud together. Chrome on Android usually has a Malayalam voice.', 5000);
       return false;
     },
     [toast],

@@ -1,4 +1,6 @@
+import { Flower2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { icon } from '../components/icon';
 import { useSpeak } from '../hooks/useSpeak';
 import { sfx } from '../lib/sfx';
 import { memoryStars, type MemoryCard } from './questions';
@@ -47,7 +49,7 @@ export function MemoryGame({ deck, onDone }: Props) {
   return (
     <main className="wrap">
       <p className="lead">
-        ചിത്രവും വാക്കും ചേർത്തു വെക്കൂ <span className="en">— match each picture with its word</span>
+        ചിത്രവും വാക്കും ചേർത്തു വെക്കൂ <span className="en">· Match each picture with its word</span>
       </p>
       <div className="mem-grid">
         {deck.map((c) => {
@@ -61,7 +63,9 @@ export function MemoryGame({ deck, onDone }: Props) {
               onClick={() => flip(c)}
               aria-label={flipped ? c.word.ml : 'Hidden card'}
             >
-              <span className="mem-back">🌼</span>
+              <span className="mem-back">
+                <Flower2 {...icon(28)} />
+              </span>
               <span className="mem-face">
                 {c.face === 'pic' ? <span className="mem-emoji">{c.word.pic}</span> : <span className="mem-ml">{c.word.ml}</span>}
               </span>
@@ -70,7 +74,7 @@ export function MemoryGame({ deck, onDone }: Props) {
         })}
       </div>
       <p className="moves">
-        നീക്കങ്ങൾ <span className="en">Moves</span>: <b>{moves}</b>
+        നീക്കങ്ങൾ <span className="en">Moves</span> {moves}
       </p>
     </main>
   );

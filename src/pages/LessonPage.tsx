@@ -1,6 +1,9 @@
+import { ChevronRight, Play, Volume2 } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { GameGrid } from '../components/GameGrid';
+import { icon } from '../components/icon';
+import { PageTag } from '../components/PageTag';
 import { Speakable } from '../components/Speakable';
 import { TopBar } from '../components/TopBar';
 import { WordCard } from '../components/WordCard';
@@ -22,18 +25,18 @@ export function LessonPage() {
           <div>
             <h2>{lesson.title}</h2>
             <p className="en">{lesson.en}</p>
-            <p className="lh-pages">📖 പുസ്തകം പേജ് {lesson.pages}</p>
+            <PageTag pages={lesson.pages} />
           </div>
         </section>
 
         {storyScenes[lesson.id] && (
           <Link className="story-cta" to={`/story/${lesson.id}`}>
-            <span className="sc-icon">🎬</span>
+            <span className="sc-icon"><Play {...icon(20)} /></span>
             <span>
               <b>കഥ കാണാം</b>
               <small className="en">Watch the story · {lesson.read.length} scenes, read aloud</small>
             </span>
-            <span className="sc-go">▶</span>
+            <ChevronRight {...icon(20)} className="icon sc-go" />
           </Link>
         )}
 
@@ -66,6 +69,7 @@ export function LessonPage() {
             <li key={r.ml}>
               <Speakable className="read-line" text={r.ml}>
                 <span className="rl-ml">{r.ml}</span>
+                <Volume2 {...icon(20)} />
                 <span className="rl-en en">{r.en}</span>
               </Speakable>
             </li>
@@ -80,7 +84,7 @@ export function LessonPage() {
             <li key={t.ml}>
               <Speakable as="span" className="talk-ml" text={t.ml}>{t.ml}</Speakable>
               <span className="talk-en en">{t.en}</span>
-              <span className="talk-p">📖 p.{t.page}</span>
+              <PageTag pages={t.page} />
             </li>
           ))}
         </ul>

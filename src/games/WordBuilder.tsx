@@ -1,4 +1,6 @@
+import { Lightbulb } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { icon } from '../components/icon';
 import { ProgressDots } from '../components/ProgressDots';
 import { useSpeak } from '../hooks/useSpeak';
 import { sfx } from '../lib/sfx';
@@ -107,7 +109,7 @@ export function WordBuilder({ rounds, onDone }: Props) {
             speak(round.word.ml);
           }}
         >
-          💡 <span className="en">Hint</span>
+          <Lightbulb {...icon(20)} /> <span className="en">Hint</span>
         </button>
       </div>
     </main>

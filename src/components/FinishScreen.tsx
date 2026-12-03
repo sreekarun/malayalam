@@ -1,4 +1,6 @@
+import { RotateCcw, Star, Undo2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { icon } from './icon';
 
 interface Props {
   score: number;
@@ -7,27 +9,33 @@ interface Props {
   back: string;
 }
 
+/** Twelve Kanikkonna petals that fall once when a round ends. */
+const PETALS = Array.from({ length: 12 }, (_, k) => ({ left: `${6 + ((k * 37) % 88)}%`, delay: `${(k % 6) * 0.12}s` }));
+
 export function FinishScreen({ score, total, onAgain, back }: Props) {
   const perfect = score === total;
   const good = score >= total / 2;
   return (
     <main className="wrap finish">
-      <div className="confetti" aria-hidden="true">{'🎊🌼⭐🎈🌼🎉'.repeat(3)}</div>
-      <h2>{perfect ? 'കലക്കി! 🎉' : good ? 'നന്നായി! 👏' : 'മിടുക്കൻ/മിടുക്കി! 💪'}</h2>
-      <p className="en">{perfect ? 'Perfect!' : good ? 'Well done!' : 'Good try — play again!'}</p>
-      <div className="star-row" aria-label={`${score} of ${total} stars`}>
-        {'⭐'.repeat(score)}
-        <span className="dim">{'☆'.repeat(Math.max(0, total - score))}</span>
+      <div className="petals" aria-hidden="true">
+        {PETALS.map((p, k) => <i key={k} style={{ left: p.left, animationDelay: p.delay }} />)}
       </div>
-      <p>
+      <h2>{perfect ? 'കലക്കി!' : good ? 'നന്നായി!' : 'മിടുക്കൻ/മിടുക്കി!'}</h2>
+      <p className="en">{perfect ? 'Perfect score' : good ? 'Well done' : 'Good try. Play again to earn more stars'}</p>
+      <div className="star-row" aria-label={`${score} of ${total} stars`}>
+        {Array.from({ length: total }, (_, k) => (
+          <Star key={k} size={40} strokeWidth={1.5} aria-hidden className={`icon ${k < score ? 'on' : ''}`} style={{ animationDelay: `${0.3 + k * 0.08}s` }} />
+        ))}
+      </div>
+      <p className="score">
         {score} / {total}
       </p>
       <div className="row center">
         <button type="button" className="btn" onClick={onAgain}>
-          🔁 വീണ്ടും <span className="en">Again</span>
+          <RotateCcw {...icon(20)} /> വീണ്ടും <span className="en">Again</span>
         </button>
         <Link className="btn ghost" to={back}>
-          ↩ തിരികെ <span className="en">Back</span>
+          <Undo2 {...icon(20)} /> തിരികെ <span className="en">Back</span>
         </Link>
       </div>
     </main>

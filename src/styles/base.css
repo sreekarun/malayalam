@@ -1,43 +1,63 @@
-/* Fonts, design tokens, page background and shared elements (buttons, dialogs, toast, animations). */
-/* Traditional-orthography Malayalam fonts from Swathanthra Malayalam Computing (SIL OFL), bundled for offline use */
+/* Fonts, design tokens, page background and shared elements (buttons, dialogs, toast, animations).
+ *
+ * Direction: a companion to the printed Kanikkonna textbook. Cream paper, brown ink, and one
+ * Kanikkonna-gold accent for what matters right now (the primary action, the current item, stars).
+ * Colour and richness live in the content: word pictures, story scenes and the home garland.
+ */
+/* Traditional-orthography Malayalam fonts from Swathanthra Malayalam Computing (SIL OFL), bundled for offline use.
+   The bold files are declared as weight 600, so 600 is the one emphasis weight in the app. */
 @font-face { font-family: 'Manjari'; src: url(../assets/fonts/Manjari-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Manjari'; src: url(../assets/fonts/Manjari-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Manjari'; src: url(../assets/fonts/Manjari-Bold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Rachana'; src: url(../assets/fonts/Rachana-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Rachana'; src: url(../assets/fonts/Rachana-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Rachana'; src: url(../assets/fonts/Rachana-Bold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Gayathri'; src: url(../assets/fonts/Gayathri-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Gayathri'; src: url(../assets/fonts/Gayathri-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Gayathri'; src: url(../assets/fonts/Gayathri-Bold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 
 html[data-font='rachana'] { --mlfont: 'Rachana'; }
 html[data-font='gayathri'] { --mlfont: 'Gayathri'; }
 
 :root {
   --mlfont: 'Manjari';
-  --gold: #f7c52b;
-  --gold-deep: #e0a800;
-  --leaf: #3c9d4e;
-  --sky: #e8f5ff;
-  --ink: #2b2118;
-  --ink-soft: #6b5d4f;
-  --paper: #fffaf0;
-  --card: #ffffff;
-  --line: #f0e4c8;
-  --right: #2fae66;
-  --wrong: #e5484d;
-  --radius: 20px;
-  --shadow: 0 4px 0 rgba(0, 0, 0, 0.08), 0 8px 24px rgba(120, 90, 20, 0.08);
+
+  /* warm paper ramp */
+  --bg: #f7f4ee;
+  --card: #fffdf9;
+  --raised: #efe9df;
+  --ink: #1f1b16;
+  --ink-2: #5e554a;
+  --ink-3: #7b7266;
+  --line: rgba(31, 27, 22, 0.1);
+  --line-strong: rgba(31, 27, 22, 0.16);
+
+  /* Kanikkonna gold: fills carry dark text; --gold-ink is the readable shade for gold as text */
+  --gold: #f2b705;
+  --gold-soft: #fdeeb8;
+  --gold-ink: #8a5a00;
+
+  /* semantic, toned to the paper */
+  --right: #2f9e5b;
+  --right-soft: #e2f3e8;
+  --wrong: #d64545;
+  --wrong-soft: #fbe6e4;
+
+  --r-sm: 6px;
+  --r-control: 12px;
+  --r-card: 16px;
+  --r-panel: 20px;
+  --shadow: 0 1px 2px rgba(31, 27, 22, 0.06);
+  --shadow-float: 0 8px 24px rgba(31, 27, 22, 0.08);
+
+  /* height of the Kerala landscape along the bottom of every page */
+  --scene-h: clamp(150px, 26vw, 300px);
+  /* height of the sky band (sun, clouds, kites) across the top */
+  --sky-h: clamp(180px, 28vw, 320px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 150ms;
 }
 html {
   --ml: var(--mlfont), 'Manjari', system-ui, sans-serif;
-  --fun: var(--ml);
 }
-.font-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
-.font-pick label {
-  border: 2px solid var(--line); border-radius: 14px; padding: 8px 4px; text-align: center; cursor: pointer; background: #fff;
-}
-.font-pick label b { display: block; font-size: 24px; line-height: 1.4; }
-.font-pick label small { font-family: system-ui, sans-serif; font-size: 12px; color: var(--ink-soft); }
-.font-pick input { position: absolute; opacity: 0; pointer-events: none; }
-.font-pick label:has(input:checked) { border-color: var(--leaf); background: #eafaf0; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -45,63 +65,115 @@ body {
   margin: 0;
   font-family: var(--ml);
   color: var(--ink);
-  background: var(--paper);
-  background-image: radial-gradient(circle at 10% 0%, #fff3c4 0, transparent 40%),
-    radial-gradient(circle at 100% 30%, #e5f6e8 0, transparent 35%);
+  background: var(--bg);
   min-height: 100vh;
   line-height: 1.5;
 }
+/* Page backdrop: a soft Kerala sky fading to paper, with an original illustration of backwaters, palms,
+   paddy fields and a Kanikkonna tree fixed along the bottom. Pseudo-elements with position: fixed
+   (not background-attachment: fixed) so it stays put on phones too. */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    url(../assets/img/kerala-sky.svg) repeat-x center top / auto var(--sky-h),
+    linear-gradient(180deg, #bfe2f7 0%, #d8eef8 22%, #ecf5f2 48%, #f4f2e6 74%, #eaf2dc 100%);
+}
+body::after {
+  content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: var(--scene-h); z-index: -1; pointer-events: none;
+  background: url(../assets/img/kerala-scene.svg) repeat-x center bottom / auto 100%;
+}
+h1, h2, h3 { font-weight: 600; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, a:focus-visible { outline: 3px solid #1d70e0; outline-offset: 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible + * { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
 
 .no-tr .tr, .no-en .en { display: none !important; }
 .pic-svg { display: inline-block; vertical-align: -0.12em; }
+.icon { flex-shrink: 0; }
 
-.wrap { max-width: 980px; margin: 0 auto; padding: 8px 16px 64px; }
+/* Bottom padding lets the last content scroll up clear of the landscape */
+.wrap { max-width: 980px; margin: 0 auto; padding: 8px 16px calc(var(--scene-h) * 0.75 + 32px); }
 
-
-/* ---------- Buttons & misc ---------- */
-.btn {
-  display: inline-flex; align-items: center; gap: 6px; justify-content: center;
-  min-height: 50px; padding: 0 20px; border-radius: 999px; border: none;
-  background: var(--leaf); color: #fff; font-weight: 700; font-size: 18px;
-  box-shadow: 0 4px 0 #2a7337;
+/* Signature: the textbook page a thing comes from, like a bookmark tab */
+.page-tag {
+  display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
+  height: 24px; padding: 0 8px; border-radius: var(--r-sm);
+  background: var(--raised); color: var(--ink-2);
+  font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2a7337; }
-.btn.ghost { background: #fff; color: var(--ink); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
-.btn.sm { min-height: 40px; font-size: 15px; }
+.page-tag .icon { color: var(--ink-3); }
+
+/* Small colour dot that marks which lesson something belongs to */
+.lesson-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--gold)); flex-shrink: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+  min-height: 48px; padding: 0 20px; border-radius: var(--r-control); border: none;
+  background: var(--gold); color: var(--ink); font-weight: 600; font-size: 17px;
+  box-shadow: var(--shadow);
+  transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.btn:hover { background: #e5ad04; }
+.btn:active { transform: scale(0.98); }
+.btn.ghost { background: var(--card); box-shadow: inset 0 0 0 1px var(--line-strong); font-weight: 400; }
+.btn.ghost:hover { background: var(--raised); }
+.btn.sm { min-height: 40px; font-size: 15px; padding: 0 16px; }
 .btn .en { font-weight: 400; font-size: 14px; }
-.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; justify-content: flex-end; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; justify-content: flex-end; }
 .row.center { justify-content: center; }
 
-.pop { animation: pop 0.3s; }
+/* Round icon button (back, settings, story controls) */
+.btn-round {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0;
+  background: var(--card); border: none; box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-2);
+  transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.btn-round:hover { background: var(--raised); }
+.btn-round:active { transform: scale(0.96); }
+
+.pop { animation: pop 0.25s var(--ease); }
 
 .toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%);
-  background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 16px;
-  max-width: min(92vw, 520px); font-size: 15px; transition: transform 0.3s, opacity 0.3s; z-index: 50; text-align: center;
-  opacity: 0; pointer-events: none;
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+  background: var(--ink); color: #fff; padding: 12px 20px; border-radius: var(--r-control);
+  max-width: min(92vw, 520px); font-size: 15px; z-index: 50; text-align: center;
+  opacity: 0; pointer-events: none; box-shadow: var(--shadow-float);
+  transition: transform 300ms var(--ease), opacity 300ms var(--ease);
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-@keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(0.94); } 100% { transform: scale(1); } }
-@keyframes float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes pop { 50% { transform: scale(0.96); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } }
 
-
+/* ---------- Dialog ---------- */
 dialog {
-  border: none; border-radius: 24px; padding: 0; max-width: min(92vw, 420px); width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); background: var(--paper); color: var(--ink);
+  border: none; border-radius: var(--r-panel); padding: 0; max-width: min(92vw, 420px); width: 100%;
+  box-shadow: 0 20px 48px rgba(31, 27, 22, 0.18); background: var(--card); color: var(--ink);
 }
-dialog::backdrop { background: rgba(40, 30, 10, 0.45); }
-dialog .dialog-body { padding: 22px; }
-dialog h2 { margin: 0 0 12px; font-family: var(--fun); }
-dialog h2 small { font-family: var(--ml); font-size: 14px; color: var(--ink-soft); }
-.switch { display: flex; gap: 10px; align-items: center; padding: 8px 0; font-size: 16px; }
-.switch input { width: 22px; height: 22px; accent-color: var(--leaf); }
-.note { font-size: 14px; color: var(--ink-soft); }
+dialog[open] { animation: rise-in 300ms var(--ease); }
+dialog::backdrop { background: rgba(31, 27, 22, 0.4); }
+dialog .dialog-body { padding: 24px; }
+dialog h2 { margin: 0 0 16px; font-size: 22px; }
+dialog h2 small { font-size: 14px; color: var(--ink-2); font-weight: 400; margin-left: 4px; }
+.switch { display: flex; gap: 12px; align-items: center; padding: 8px 0; font-size: 16px; }
+.switch input { width: 20px; height: 20px; accent-color: var(--gold-ink); }
+.note { font-size: 14px; color: var(--ink-2); margin: 12px 0 0; }
+
+.font-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 12px; }
+.font-pick label {
+  border-radius: var(--r-control); padding: 8px 4px; text-align: center; cursor: pointer;
+  background: var(--card); box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: background-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.font-pick label b { display: block; font-size: 24px; line-height: 1.4; font-weight: 600; }
+.font-pick label small { font-family: system-ui, sans-serif; font-size: 12px; color: var(--ink-2); }
+.font-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.font-pick label:has(input:checked) { background: var(--gold-soft); box-shadow: inset 0 0 0 2px var(--gold); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

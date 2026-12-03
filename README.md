@@ -1,7 +1,7 @@
 # malayalam
 Malayalam learning helper
 
-## കണിക്കൊന്ന കൂട്ടുകാരൻ — Kanikkonna Companion
+## കണിക്കൊന്ന പഠനസഹായി — Kanikkonna Companion
 
 A play-along web app for kids using the Malayalam Mission **Kanikkonna (കണിക്കൊന്ന) Certificate Course, Book 1**.
 It follows the book's four lessons (ഇതളുകൾ) and points back to the book's page numbers, so a child can

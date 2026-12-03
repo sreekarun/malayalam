@@ -1,5 +1,7 @@
+import { Pause, Play, RotateCcw, SkipBack, SkipForward, Undo2, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { icon } from '../components/icon';
 import { ProgressDots } from '../components/ProgressDots';
 import { TopBar } from '../components/TopBar';
 import { lessonById } from '../data/lessons';
@@ -104,7 +106,9 @@ function Story({ id }: { id: string | undefined }) {
             <div className="story-overlay">
               <h2>{lesson.title}</h2>
               <p className="en">{lesson.en}</p>
-              <button type="button" className="big-play" onClick={restart} aria-label="Watch the story">▶</button>
+              <button type="button" className="big-play" onClick={restart} aria-label="Watch the story">
+                <Play {...icon(28)} />
+              </button>
               <p>
                 കഥ കാണാം <span className="en">· Watch the story</span>
               </p>
@@ -113,14 +117,14 @@ function Story({ id }: { id: string | undefined }) {
 
           {mode === 'done' && (
             <div className="story-overlay">
-              <h2>ശുഭം! 🎉</h2>
+              <h2>ശുഭം!</h2>
               <p className="en">The end</p>
               <div className="row center">
                 <button type="button" className="btn" onClick={restart}>
-                  🔁 വീണ്ടും <span className="en">Again</span>
+                  <RotateCcw {...icon(20)} /> വീണ്ടും <span className="en">Again</span>
                 </button>
                 <Link className="btn ghost" to={`/lesson/${lesson.id}`}>
-                  ↩ തിരികെ <span className="en">Back</span>
+                  <Undo2 {...icon(20)} /> തിരികെ <span className="en">Back</span>
                 </Link>
               </div>
             </div>
@@ -144,17 +148,23 @@ function Story({ id }: { id: string | undefined }) {
         <ProgressDots total={last + 1} current={index} />
 
         <div className="story-ctrls">
-          <button type="button" className="btn-round" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous">◀</button>
+          <button type="button" className="btn-round" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous">
+            <SkipBack {...icon(20)} />
+          </button>
           <button
             type="button"
             className="btn-round main"
             onClick={() => (mode === 'playing' ? setMode('paused') : play())}
             aria-label={mode === 'playing' ? 'Pause' : 'Play'}
           >
-            {mode === 'playing' ? '⏸' : '▶'}
+            {mode === 'playing' ? <Pause {...icon(28)} /> : <Play {...icon(28)} />}
           </button>
-          <button type="button" className="btn-round" onClick={play} aria-label="Hear again">🔊</button>
-          <button type="button" className="btn-round" onClick={() => goTo(index + 1)} disabled={index === last} aria-label="Next">▶▶</button>
+          <button type="button" className="btn-round" onClick={play} aria-label="Hear again">
+            <Volume2 {...icon(20)} />
+          </button>
+          <button type="button" className="btn-round" onClick={() => goTo(index + 1)} disabled={index === last} aria-label="Next">
+            <SkipForward {...icon(20)} />
+          </button>
         </div>
       </main>
     </>

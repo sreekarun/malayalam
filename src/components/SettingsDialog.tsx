@@ -40,10 +40,10 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
 
       <p className="note">
         {recordingCount() > 0
-          ? '🔊 Recorded Malayalam voice included — tap words to hear them.'
+          ? 'Recorded Malayalam voice included. Tap any word to hear it.'
           : hasMalayalamVoice()
-            ? '🔊 Using this device’s Malayalam voice — tap words to hear them.'
-            : '🔇 No Malayalam voice available. Words can still be read aloud by a grown-up.'}
+            ? 'Using this device’s Malayalam voice. Tap any word to hear it.'
+            : 'No Malayalam voice on this device. A grown-up can read the words aloud.'}
       </p>
       <p className="note">Stars are saved on this device only.</p>
 
