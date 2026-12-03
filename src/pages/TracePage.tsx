@@ -8,6 +8,7 @@ import { TraceCanvas, type TraceCanvasHandle } from '../components/TraceCanvas';
 import { alphabet } from '../data/alphabet';
 import { lessonById } from '../data/lessons';
 import { aksharas } from '../lib/akshara';
+import { trackEvent } from '../lib/analytics';
 import { sfx } from '../lib/sfx';
 import { traceFeedback, type TraceResult } from '../lib/trace';
 import { useAppState } from '../state/AppState';
@@ -52,6 +53,8 @@ export function TracePage() {
     else if (r.stars > 0) sfx.right();
     else sfx.tap();
     if (r.stars > 0) awardTrace(`${set}-${text}`, r.stars);
+    // Per item and star count, so the dashboard shows which letters children find hardest.
+    if (r.miss !== 'blank') trackEvent(`trace/${text}/${r.stars}-stars`);
   };
   const clear = () => {
     canvas.current?.clear();

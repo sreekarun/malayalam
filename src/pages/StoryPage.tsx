@@ -7,6 +7,7 @@ import { TopBar } from '../components/TopBar';
 import { lessonById } from '../data/lessons';
 import { storyScenes } from '../data/stories';
 import { useSpeak } from '../hooks/useSpeak';
+import { trackEvent } from '../lib/analytics';
 import { hasRecording, stopSpeaking } from '../lib/speech';
 import { bareWord, estimateMs, splitWords, wordAt } from '../lib/story';
 
@@ -46,7 +47,10 @@ function Story({ id }: { id: string | undefined }) {
     const next = () => {
       timer = window.setTimeout(() => {
         if (index < last) setIndex(index + 1);
-        else setMode('done');
+        else {
+          setMode('done');
+          trackEvent(`story/${id}/finished`);
+        }
       }, NEXT_SCENE_MS);
     };
     const spoken = speak(line.ml, { onProgress: setProgress, onEnd: next, onError: () => setMode('paused') });
@@ -67,7 +71,7 @@ function Story({ id }: { id: string | undefined }) {
       cancelAnimationFrame(frame);
       stopSpeaking();
     };
-  }, [mode, index, take, line, last, speak]);
+  }, [mode, index, take, line, last, speak, id]);
 
   if (!lesson || last < 0) return <Navigate to="/" replace />;
 

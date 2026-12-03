@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { trackPage } from './lib/analytics';
 import { stopSpeaking } from './lib/speech';
 import { AlphabetPage } from './pages/AlphabetPage';
 import { GamePage } from './pages/GamePage';
@@ -11,12 +12,13 @@ import { TracePage } from './pages/TracePage';
 import { AppStateProvider } from './state/AppState';
 import { ToastProvider } from './state/Toast';
 
-/** Scroll to top and stop any speech when the page changes. */
+/** Scroll to top, stop any speech and count the screen when the page changes. */
 function OnNavigate() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
     stopSpeaking();
+    trackPage(pathname);
   }, [pathname]);
   return null;
 }

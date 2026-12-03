@@ -118,6 +118,21 @@ tools/konna-garland.js         regenerates the garlands: npm run garland
 `components/pictures/Pictures.tsx` (e.g. `<Okra />`), or `null`. Words with `null` still show on the lesson page
 (with a 📖 page pointer) but are left out of the picture games.
 
+### Usage counts
+
+The live site counts visits with [GoatCounter](https://www.goatcounter.com), which sets no cookies and
+stores no personal data, so there is no consent banner. The dashboard is at https://sreekarun.goatcounter.com.
+Because routes live after the `#`, the app reports each screen itself (`src/lib/analytics.ts`), plus three
+anonymous events:
+
+| Event | Meaning |
+|---|---|
+| `game/<kind>/finished`, `game/<kind>/perfect` | A game was finished, or finished with every answer right |
+| `story/<id>/finished` | A story was watched to the end |
+| `trace/<letter>/<n>-stars` | A tracing result, which shows the letters children find hardest |
+
+Nothing is counted on `localhost`.
+
 ### Note on content
 
 The textbook belongs to Malayalam Mission, Department of Cultural Affairs, Government of Kerala.

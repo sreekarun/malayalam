@@ -8,6 +8,7 @@ import { QuizGame } from '../games/QuizGame';
 import { GAMES, isGameKind } from '../games/registry';
 import { WordBuilder } from '../games/WordBuilder';
 import { parseScope } from '../lib/words';
+import { trackEvent } from '../lib/analytics';
 import { sfx } from '../lib/sfx';
 import { useAppState } from '../state/AppState';
 import type { GameKind, Scope } from '../types';
@@ -39,6 +40,7 @@ function GameRound({ kind, scope }: { kind: GameKind; scope: Scope }) {
   function finish(score: number) {
     award(kind, scope, score);
     sfx.win();
+    trackEvent(`game/${kind}/${score === total ? 'perfect' : 'finished'}`);
     setResult({ score, total });
   }
 
