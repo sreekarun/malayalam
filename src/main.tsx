@@ -9,6 +9,7 @@ import './styles/games.css';
 import './styles/alphabet.css';
 import './styles/trace.css';
 import './styles/story.css';
+import './styles/elephant.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

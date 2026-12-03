@@ -5,6 +5,7 @@
 import { alphabet } from '../data/alphabet';
 import { plurals, riddles, sounds } from '../data/extras';
 import { lessons } from '../data/lessons';
+import { trivia } from '../data/trivia';
 
 export const normalize = (text: string) => text.trim().replace(/\s+/g, ' ');
 
@@ -36,6 +37,7 @@ export function allPhrases(): string[] {
   plurals.forEach((p) => (add(p.one), add(p.many)));
   sounds.forEach((s) => (add(s.ml), add(s.sound)));
   riddles.forEach((r) => (add(r.q), add(r.answer)));
+  trivia.forEach((t) => (add(t.q.ml), add(t.a.ml)));
 
   return [...out];
 }

@@ -1,0 +1,65 @@
+/* ---------- Trivia elephant: walks in from the bottom-right corner when the page is quiet ---------- */
+.elephant-visit {
+  position: fixed; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20;
+  display: flex; align-items: flex-end; gap: 4px; pointer-events: none;
+}
+.elephant-visit > * { pointer-events: auto; }
+.elephant-art { width: 132px; height: auto; flex-shrink: 0; filter: drop-shadow(0 4px 8px rgba(31, 27, 22, 0.12)); }
+
+/* Walking in from the right, and back out again */
+.elephant-visit.in .elephant-art { animation: el-walk-in 2200ms var(--ease) both; }
+.elephant-visit.out .elephant-art { animation: el-walk-out 2200ms ease-in both; }
+@keyframes el-walk-in { from { transform: translateX(160%); } }
+@keyframes el-walk-out { from { transform: scaleX(-1); } to { transform: translateX(160%) scaleX(-1); } }
+
+/* Legs step and the body bobs only while walking; the trunk swings and the ear flaps all the time */
+.elephant-art .leg { transform-box: fill-box; transform-origin: 50% 0; }
+.walking .elephant-art .leg-a { animation: el-step 440ms ease-in-out infinite alternate; }
+.walking .elephant-art .leg-b { animation: el-step 440ms ease-in-out infinite alternate-reverse; }
+.walking .elephant-art .el-body { animation: el-bob 440ms ease-in-out infinite alternate; }
+.elephant-art .el-trunk { transform-box: fill-box; transform-origin: 70% 0; animation: el-trunk 2.6s ease-in-out infinite alternate; }
+.elephant-art .el-ear { transform-box: fill-box; transform-origin: 0 50%; animation: el-ear 1.8s ease-in-out infinite alternate; }
+@keyframes el-step { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes el-bob { to { transform: translateY(-2px); } }
+@keyframes el-trunk { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+@keyframes el-ear { to { transform: scaleX(0.82); } }
+
+/* Speech bubble with the question */
+.trivia-bubble {
+  position: relative; width: min(320px, calc(100vw - 168px)); margin-bottom: 72px;
+  background: var(--card); border-radius: var(--r-panel); padding: 16px 16px 16px;
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-float);
+  animation: bubble-in 300ms var(--ease) both;
+}
+.trivia-bubble::after {
+  content: ''; position: absolute; right: -8px; bottom: 24px; width: 16px; height: 16px;
+  background: var(--card); transform: rotate(45deg);
+  box-shadow: 1px -1px 0 0 var(--line-strong);
+}
+.trivia-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); }
+.trivia-close:hover { background: var(--raised); }
+.trivia-kicker { margin: 0 32px 8px 0; font-size: 13px; color: var(--gold-ink); font-weight: 600; }
+.trivia-kicker .en { font-weight: 400; }
+.trivia-line { display: flex; align-items: flex-start; gap: 8px; justify-content: space-between; }
+.trivia-line b { font-size: 18px; font-weight: 600; line-height: 1.45; }
+.trivia-en { margin: 4px 0 12px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.btn-round.sm { width: 36px; height: 36px; flex-shrink: 0; }
+.trivia-answer { border-top: 1px solid var(--line); padding-top: 12px; animation: bubble-in 250ms var(--ease) both; }
+.trivia-answer .trivia-line b { font-size: 24px; color: var(--gold-ink); }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+
+/* Phones: the bubble sits above a smaller elephant */
+@media (max-width: 560px) {
+  .elephant-visit { left: 12px; right: 12px; flex-direction: column; align-items: flex-end; gap: 0; }
+  .elephant-art { width: 104px; }
+  .trivia-bubble { width: 100%; margin-bottom: 8px; }
+  .trivia-bubble::after { right: 48px; bottom: -8px; box-shadow: 1px 1px 0 0 var(--line-strong); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elephant-visit.in .elephant-art, .elephant-visit.out .elephant-art { animation: fade 400ms ease both; }
+  .elephant-visit.out .elephant-art { animation-direction: reverse; }
+  .elephant-art .leg, .elephant-art .el-body, .elephant-art .el-trunk, .elephant-art .el-ear { animation: none !important; }
+  .trivia-bubble, .trivia-answer { animation: none; }
+  @keyframes fade { from { opacity: 0; } }
+}

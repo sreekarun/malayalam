@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { TriviaElephant } from './components/TriviaElephant';
 import { trackPage } from './lib/analytics';
 import { stopSpeaking } from './lib/speech';
 import { AlphabetPage } from './pages/AlphabetPage';
@@ -40,6 +41,7 @@ export function App() {
             <Route path="/trace/:set/:index" element={<TracePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          <TriviaElephant />
         </HashRouter>
       </ToastProvider>
     </AppStateProvider>
