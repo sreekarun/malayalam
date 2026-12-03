@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight, Eraser, Volume2 } from 'lucide-react';
-import { useRef, useState, type CSSProperties } from 'react';
+import { Check, ChevronLeft, ChevronRight, Eraser, Star, Volume2 } from 'lucide-react';
+import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { icon } from '../components/icon';
 import { Speakable } from '../components/Speakable';
@@ -8,6 +8,8 @@ import { TraceCanvas, type TraceCanvasHandle } from '../components/TraceCanvas';
 import { alphabet } from '../data/alphabet';
 import { lessonById } from '../data/lessons';
 import { aksharas } from '../lib/akshara';
+import { sfx } from '../lib/sfx';
+import { traceFeedback, type TraceResult } from '../lib/trace';
 import { useAppState } from '../state/AppState';
 import type { FontChoice } from '../types';
 
@@ -25,9 +27,13 @@ function traceSet(set: string) {
 
 export function TracePage() {
   const { set = 'alpha', index = '0' } = useParams();
-  const { font } = useAppState();
+  const { font, awardTrace, traceBest } = useAppState();
   const [pen, setPen] = useState(PENS[0]);
   const canvas = useRef<TraceCanvasHandle>(null);
+  // The result belongs to one item, so moving to the next letter hides it.
+  const [checked, setChecked] = useState<{ text: string; result: TraceResult } | null>(null);
+
+  const resetResult = useCallback(() => setChecked(null), []);
 
   const data = traceSet(set);
   if (!data) return <Navigate to="/" replace />;
@@ -35,6 +41,22 @@ export function TracePage() {
   const n = items.length;
   const i = Math.min(n - 1, Math.max(0, Number(index) || 0));
   const text = items[i];
+  const result = checked?.text === text ? checked.result : null;
+  const best = traceBest(`${set}-${text}`);
+
+  const check = () => {
+    const r = canvas.current?.check();
+    if (!r) return;
+    setChecked({ text, result: r });
+    if (r.stars === 3) sfx.win();
+    else if (r.stars > 0) sfx.right();
+    else sfx.tap();
+    if (r.stars > 0) awardTrace(`${set}-${text}`, r.stars);
+  };
+  const clear = () => {
+    canvas.current?.clear();
+    setChecked(null);
+  };
 
   return (
     <>
@@ -43,7 +65,8 @@ export function TracePage() {
         <p className="lead">
           വിരൽ കൊണ്ട് എഴുതി നോക്കൂ <span className="en">· Trace over the letters with your finger</span>
         </p>
-        <TraceCanvas ref={canvas} text={text} fontFamily={FONT_NAMES[font]} penColor={pen} />
+        <TraceCanvas ref={canvas} text={text} fontFamily={FONT_NAMES[font]} penColor={pen} onReset={resetResult} />
+        <TraceFeedback result={result} />
         <div className="pens">
           {PENS.map((c) => (
             <button
@@ -63,17 +86,49 @@ export function TracePage() {
           <Speakable className="btn ghost" text={text}>
             <Volume2 {...icon(20)} /> <span className="en">Hear</span>
           </Speakable>
-          <button type="button" className="btn ghost" onClick={() => canvas.current?.clear()}>
+          <button type="button" className="btn ghost" onClick={clear}>
             <Eraser {...icon(20)} /> <span className="en">Clear</span>
           </button>
-          <Link className="btn" to={`/trace/${set}/${(i + 1) % n}`} aria-label="Next">
+          <button type="button" className={`btn ${result && result.stars > 0 ? 'ghost' : ''}`} onClick={check}>
+            <Check {...icon(20)} /> കഴിഞ്ഞു <span className="en">Done</span>
+          </button>
+          <Link className={`btn ${result && result.stars > 0 ? '' : 'ghost'}`} to={`/trace/${set}/${(i + 1) % n}`} aria-label="Next">
             <ChevronRight {...icon(20)} />
           </Link>
         </div>
         <p className="counter">
           {i + 1} / {n}
+          {best > 0 && (
+            <span className="trace-best" aria-label={`Best: ${best} of 3 stars`}>
+              {[1, 2, 3].map((k) => <Star key={k} size={16} strokeWidth={1.75} aria-hidden className={`icon ${k <= best ? 'on' : ''}`} />)}
+            </span>
+          )}
         </p>
       </main>
     </>
+  );
+}
+
+/** Stars and a short message after the child presses Done. */
+function TraceFeedback({ result }: { result: TraceResult | null }) {
+  const msg = result && traceFeedback(result);
+  return (
+    <div className={`trace-feedback ${result ? `show s${result.stars}` : ''}`} aria-live="polite">
+      {result && msg && (
+        <>
+          {result.stars > 0 && (
+            <div className="trace-stars" aria-label={`${result.stars} of 3 stars`}>
+              {[1, 2, 3].map((k) => (
+                <Star key={k} size={32} strokeWidth={1.5} aria-hidden className={`icon ${k <= result.stars ? 'on' : ''}`} style={{ animationDelay: `${k * 0.08}s` }} />
+              ))}
+            </div>
+          )}
+          <div>
+            <b>{msg.ml}</b>
+            <span className="en">{msg.en}</span>
+          </div>
+        </>
+      )}
+    </div>
   );
 }
