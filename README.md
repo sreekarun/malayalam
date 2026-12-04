@@ -5,7 +5,7 @@ Malayalam learning helper
 
 A play-along web app for kids using the Malayalam Mission **Kanikkonna (കണിക്കൊന്ന) Certificate Course, Book 1**.
 It follows the book's four lessons (ഇതളുകൾ) and points back to the book's page numbers, so a child can
-read the book with a grown-up and then practise in the app.
+read the book with a grown-up and then practice in the app.
 
 Built with React, TypeScript and Vite.
 
