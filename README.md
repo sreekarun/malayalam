@@ -149,3 +149,16 @@ This is an independent companion for learners. It is not an official Malayalam M
 The textbook belongs to Malayalam Mission, Department of Cultural Affairs, Government of Kerala.
 This app doesn't copy the book's illustrations, poems or stories. It uses the lesson vocabulary,
 short practice sentences and page references so children can go back to the book itself.
+
+### Container image
+
+`.github/workflows/image.yml` builds a multi-arch (amd64 + arm64) nginx image on every push to `main` and
+publishes it to `ghcr.io/sreekarun/malayalam` with two tags: `sha-<commit>` (immutable; use this for deployments)
+and `latest`. Tests run inside the build, so a failing test means no image.
+
+```sh
+docker build -t malayalam .
+docker run --rm -p 8080:80 malayalam   # http://localhost:8080
+```
+
+The image is deployed to Kubernetes with Flux from the `kube-flux-test` repo.
